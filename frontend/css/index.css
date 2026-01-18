@@ -95,23 +95,6 @@
     background: var(--color-background);
 }
 
-.section-header {
-    text-align: center;
-    margin-bottom: 4rem;
-}
-
-.section-title {
-    color: var(--color-text);
-    margin-bottom: 1rem;
-}
-
-.section-subtitle {
-    font-size: 1.2rem;
-    color: var(--color-text-soft);
-    max-width: 600px;
-    margin: 0 auto;
-}
-
 .services-category-nav {
     display: flex;
     justify-content: center;
@@ -282,39 +265,27 @@
 }
 
 .contact-item a:hover {
+
     color: #f7e7a8;
+
     text-shadow: var(--contact-text-shadow-soft);
+
 }
 
-.cta-card {
-    background: var(--color-surface-elevated);
-    padding: 3rem;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: var(--shadow-strong);
-}
 
-.cta-card i {
-    font-size: 3rem;
-    color: var(--color-accent);
-    margin-bottom: 1rem;
-}
-
-.cta-card h3 {
-    color: var(--color-text);
-    margin-bottom: 1rem;
-}
-
-.cta-card p {
-    margin-bottom: 2rem;
-    color: var(--color-text-muted);
-}
 
 .cta-card .btn-primary .fa-phone {
+
     margin: 0;
+
     display: inline-flex;
+
     align-items: center;
+
     justify-content: center;
+
     line-height: 1;
+
     color: var(--color-surface-elevated);
+
 }

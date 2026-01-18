@@ -9,6 +9,8 @@ const euroFormatter = new Intl.NumberFormat('de-DE', {
     maximumFractionDigits: 2
 });
 
+const GOOGLE_REVIEW_URL = 'https://www.google.com/search?q=olgas+mobile+wellnessbehandlungen#vhid=/g/11ysh468_r&vssid=lcl&lrd=0x4797965353868721:0x83a0e7427bad38b7,3';
+
 async function initializeServiceDetail() {
     try {
         // Get service SEO URL from current path
@@ -116,6 +118,34 @@ function displayServiceDetail(service) {
     `;
 
     contentContainer.innerHTML = html;
+
+    // Populate the separate review CTA section
+    const reviewCtaSection = document.querySelector('.review-cta--service');
+    if (reviewCtaSection) {
+        const reviewCtaHtml = `
+            <div class="container">
+                <div class="cta-card animate-on-scroll">
+                    <i class="fas fa-star"></i>
+                    <h2>Ihre Erfahrung ist uns sehr wichtig</h2>
+                    <p>
+                        Haben Sie eine Behandlung bei Olga’s mobile Wellness Behandlungen in Anspruch genommen?
+                        Wir würden uns sehr über Ihr Feedback freuen. Mit Ihrer Bewertung unterstützen
+                        Sie andere Kundinnen und Kunden bei ihrer Entscheidung.
+                    </p>
+                    <a href="${GOOGLE_REVIEW_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        Bewertung abgeben
+                    </a>
+                </div>
+            </div>
+        `;
+        reviewCtaSection.innerHTML = reviewCtaHtml;
+        reviewCtaSection.style.display = ''; // Make it visible
+
+        // Trigger animation for the new content in this section
+        if (typeof observeNewAnimations === 'function') {
+            observeNewAnimations(reviewCtaSection);
+        }
+    }
 
     adjustServiceDetailHeader(contentContainer);
 }

@@ -1,4 +1,7 @@
 // Mobile Navigation Script
+
+let globalAnimationObserver;
+
 document.addEventListener('DOMContentLoaded', function () {
     const navToggle = document.querySelector('.nav-toggle');
     const navMenu = document.querySelector('.nav-menu');
@@ -9,6 +12,28 @@ document.addEventListener('DOMContentLoaded', function () {
     const navOverlay = document.querySelector('.nav-overlay');
     const crossPageLinks = document.querySelectorAll('a[href^="/#"]');
     const body = document.body;
+
+    // Initialize the global animation observer
+    try {
+        globalAnimationObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    globalAnimationObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        // Initial scan for elements to animate
+        const initialElements = document.querySelectorAll('.animate-on-scroll');
+        initialElements.forEach(el => globalAnimationObserver.observe(el));
+    } catch (error) {
+        console.error('Error initializing animation observer:', error);
+    }
+
 
     if (!navToggle || !navMenu) return;
 
@@ -391,3 +416,15 @@ function setViewportHeight() {
 setViewportHeight();
 window.addEventListener('resize', setViewportHeight);
 window.addEventListener('orientationchange', setViewportHeight);
+
+function observeNewAnimations(rootElement) {
+    if (!globalAnimationObserver) {
+        console.warn('Animation observer not ready.');
+        return;
+    }
+    if (!rootElement) {
+        return;
+    }
+    const elements = rootElement.querySelectorAll('.animate-on-scroll');
+    elements.forEach(el => globalAnimationObserver.observe(el));
+}

@@ -34,6 +34,7 @@ const euroFormatter = new Intl.NumberFormat('de-DE', {
     maximumFractionDigits: 2
 });
 
+
 function initializeApp() {
     try {
         setupServicesGridObserver();
@@ -230,6 +231,9 @@ function addServiceCardListeners(cards) {
         });
 
         card.addEventListener('click', function (e) {
+            if (e.target && e.target.closest && e.target.closest('a')) {
+                return;
+            }
             // ensure no selection exists (some browsers may select on tap)
             try {
                 const sel = window.getSelection && window.getSelection();

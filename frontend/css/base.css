@@ -704,6 +704,7 @@ body.mobile-menu-open .header~* {
     color: #5F4206;
 }
 
+
 .text-center {
     text-align: center;
     margin-top: 3rem;
@@ -719,6 +720,70 @@ body.mobile-menu-open .header~* {
     font-size: 2rem;
     margin-bottom: 1rem;
     color: var(--color-accent);
+}
+
+.review-cta {
+    background: linear-gradient(135deg, var(--color-background) 0%, rgba(131, 108, 10, 0.25) 100%);
+    padding: 4rem 0;
+}
+
+/* Section Styles */
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    color: var(--color-text);
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-text-soft);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.cta-card {
+    background: var(--color-surface-elevated);
+    padding: 3rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--shadow-strong);
+}
+
+.cta-card h2,
+.cta-card .section-title {
+    text-shadow: 0 2px 8px rgba(43, 24, 16, 0.15);
+}
+
+.cta-card i {
+    font-size: 3rem;
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+}
+
+.cta-card h3 {
+    color: var(--color-text);
+    margin-bottom: 1rem;
+}
+
+.cta-card p {
+    margin-bottom: 2rem;
+    color: var(--color-text-muted);
+}
+
+/* Animation Styles */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* Footer */
