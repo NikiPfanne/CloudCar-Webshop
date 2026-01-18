@@ -1,0 +1,27 @@
+/* Test CSS mit @import-Regeln für rekursive Verarbeitung */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+@import 'https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css';
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.test-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+h1 {
+    color: #333;
+    font-weight: 700;
+}
+
+p {
+    font-weight: 300;
+    line-height: 1.6;
+}

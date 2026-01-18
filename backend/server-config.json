@@ -1,0 +1,40 @@
+{
+  "server": {
+    "http": {
+      "enabled": true,
+      "port": 80,
+      "host": "139.162.184.127",
+      "https_redirect": true,
+      "https_redirect_escape_paths": [
+        "robots.txt",
+        "/.well-known/*",
+        ".well-known/*"
+      ]
+    },
+    "https": {
+      "enabled": true,
+      "port": 443,
+      "host": "139.162.184.127"
+    },
+    "ipv6": {
+      "enabled": false,
+      "http_port": 5050,
+      "https_port": 3443,
+      "host": "2a02:8070:2a80:7080:b5f0:286a:ae9d:60ce"
+    },
+    "bind_addresses": []
+  },
+  "ssl": {
+    "defaultDomain": "olgasmobilewellnessbehandlungen.de",
+    "strictSNI": true,
+    "protocols": ["TLSv1.2", "TLSv1.3"],
+    "ciphers": "ECDHE+AESGCM:ECDHE+CHACHA20:DHE+AESGCM:DHE+CHACHA20:!aNULL:!MD5:!DSS"
+  },
+  "domains": [
+    {
+      "host": "olgasmobilewellnessbehandlungen.de",
+      "cert_path": "/etc/letsencrypt/live/olgasmobilewellnessbehandlungen.de/fullchain.pem",
+      "key_path": "/etc/letsencrypt/live/olgasmobilewellnessbehandlungen.de/privkey.pem"
+    }
+  ]
+}

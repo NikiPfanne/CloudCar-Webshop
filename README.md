@@ -14,6 +14,7 @@ Eine moderne Wellness-Website mit HTML, CSS, JavaScript und Node.js Backend.
 ## Services
 
 ### Massagen
+
 - Japanische Lifting-Gesichtsmassage (€85, 60 Min)
 - Maderothoerapie (€95, 75 Min)
 - Kerzenmassage (€70, 60 Min)
@@ -21,18 +22,22 @@ Eine moderne Wellness-Website mit HTML, CSS, JavaScript und Node.js Backend.
 - Sportmassage (€80, 60 Min)
 
 ### Fußpflege
+
 - Nagelpilzbehandlung (€45, 45 Min)
 
 ### Maniküre
+
 - Klassische Maniküre (€35, 45 Min)
 
 ## Installation & Start
 
 ### Voraussetzungen
+
 - Node.js (Version 14 oder höher)
 - npm
 
 ### Installation
+
 ```bash
 # Dependencies installieren
 cd backend
@@ -43,6 +48,7 @@ npm start
 ```
 
 ### Entwicklung
+
 ```bash
 # Server mit Auto-Reload starten
 npm run dev

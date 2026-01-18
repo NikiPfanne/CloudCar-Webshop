@@ -1,0 +1,388 @@
+/* Service Detail Page Styles */
+.breadcrumb {
+    background: rgba(241, 209, 241, 0.6);
+    padding: 1rem 0;
+    margin-top: 80px;
+}
+
+.breadcrumb nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.breadcrumb a {
+    color: var(--color-accent);
+}
+
+.breadcrumb a:hover {
+    color: #a88619;
+}
+
+.separator {
+    color: rgba(43, 24, 16, 0.35);
+}
+
+.service-detail {
+    padding: 2rem 0;
+    background: var(--color-background);
+}
+
+
+.service-detail-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.service-detail-header.has-image {
+    gap: 2.5rem;
+    margin-bottom: 3vh;
+}
+
+.service-detail-image {
+    display: none;
+    flex: 0 0 auto;
+    width: min(320px, 40%);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-strong);
+}
+
+.service-detail-header.has-image .service-detail-image {
+    display: block;
+}
+
+.service-detail-image img {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    display: block;
+}
+
+.service-detail-image.image-is-portrait {
+    height: clamp(220px, 40vh, 360px);
+    max-height: 360px;
+}
+
+.service-detail-image.image-is-portrait img {
+    height: 100%;
+    max-height: inherit;
+    object-fit: cover;
+}
+
+.service-detail-title {
+    font-size: 2.5rem;
+    color: var(--color-text);
+    margin: 0;
+}
+
+.service-detail-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.service-detail-heading .service-detail-title {
+    flex: 1 1 auto;
+    min-width: 220px;
+}
+
+.service-detail-heading .price-value {
+    margin-left: auto;
+}
+
+.service-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+    margin: 0.75rem 0 0;
+}
+
+.service-detail-info {
+    flex: 1 1 320px;
+    min-width: 260px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+}
+
+.meta-item i {
+    color: var(--color-accent);
+}
+
+
+.service-detail-price {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+    text-align: right;
+}
+
+.price-value {
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    display: inline-flex;
+    align-items: baseline;
+}
+
+.price-label {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.service-detail-meta .price-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.price-variant-line {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+    color: var(--color-text-soft);
+}
+
+.price-variant-label {
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.price-variant-value {
+    font-weight: 500;
+    color: var(--color-accent);
+}
+
+.price-upgrade-line {
+    border-top: 1px dashed rgba(131, 108, 10, 0.25);
+    padding-top: 0.5rem;
+    margin-top: 0.75rem;
+    color: rgba(131, 108, 10, 0.8);
+}
+
+.price-upgrade-line .price-variant-label {
+    color: rgba(131, 108, 10, 0.85);
+    display: grid;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.price-upgrade-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(131, 108, 10, 0.18);
+    border: 1px solid rgba(131, 108, 10, 0.3);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.price-upgrade-badge i {
+    font-size: 0.8rem;
+}
+
+.service-detail-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--color-text-muted);
+    margin-bottom: 3rem;
+}
+
+.pricing-options {
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-strong);
+    border-radius: 18px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+}
+
+.pricing-options h3 {
+    color: var(--color-text);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.pricing-option-list {
+    list-style: none;
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+}
+
+.pricing-option-item {
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    background: var(--color-surface);
+    border: 1px solid rgba(131, 108, 10, 0.2);
+    display: grid;
+    row-gap: 0.4rem;
+}
+
+.pricing-upgrade-item {
+    background: rgba(173, 120, 76, 0.18);
+    border: 1px solid rgba(131, 108, 10, 0.25);
+}
+
+.pricing-upgrade-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.pricing-upgrade-separator {
+    margin: 1.5rem 0 0.75rem;
+    border-top: 1px dashed rgba(131, 108, 10, 0.25);
+}
+
+.pricing-upgrade-list {
+    margin-top: 0.75rem;
+}
+
+.pricing-option-item strong {
+    font-size: 1.1rem;
+    color: var(--color-text);
+}
+
+.pricing-option-details {
+    font-size: 0.95rem;
+    color: var(--color-text-soft);
+}
+
+.pricing-option-description {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.service-features {
+    background: rgba(173, 120, 76, 0.12);
+    padding: 2rem;
+    border-radius: 15px;
+    margin-bottom: 3rem;
+}
+
+.service-features h3 {
+    color: var(--color-text);
+    margin-bottom: 1.5rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+}
+
+.feature-item i {
+    color: var(--color-accent);
+    font-size: 1.1rem;
+}
+
+.contact-cta-section {
+    padding: 4rem 0;
+    background: var(--gradient-accent);
+}
+
+.contact-cta-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    border-radius: 20px;
+    color: var(--color-text-inverse);
+    text-shadow: 0 2px 6px rgba(47, 25, 4, 0.35);
+}
+
+.cta-content i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.cta-content h2 {
+    color: var(--color-text-inverse);
+    margin-bottom: 1rem;
+}
+
+.cta-content p {
+    color: var(--color-text-inverse);
+    font-size: 1.1rem;
+}
+
+.cta-action {
+    text-align: center;
+}
+
+.cta-hours {
+    margin-top: 1rem;
+    color: var(--color-text-inverse-muted);
+    font-size: 0.9rem;
+}
+
+.related-services {
+    padding: 3rem 0;
+    background: rgba(241, 209, 241, 0.5);
+}
+
+.related-services h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--color-text);
+}
+
+/* Sanfte Animation für den Wechsel der "Weitere Services"-Karten */
+.related-services .services-grid {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 500ms ease-in-out, transform 500ms ease-in-out;
+    will-change: opacity, transform;
+}
+
+.related-services .services-grid.is-fading-out {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.related-services .services-grid.is-fading-in {
+    opacity: 1;
+    transform: translateY(0);
+}

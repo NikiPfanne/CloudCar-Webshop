@@ -1,7 +1,12 @@
 // Service Detail Page JavaScript
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     initializeServiceDetail();
+});
+
+const euroFormatter = new Intl.NumberFormat('de-DE', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
 });
 
 async function initializeServiceDetail() {
@@ -9,21 +14,23 @@ async function initializeServiceDetail() {
         // Get service SEO URL from current path
         const pathParts = window.location.pathname.split('/');
         const seoUrl = pathParts[pathParts.length - 1];
-        
+
         if (!seoUrl || seoUrl === 'service') {
             showError('Service nicht gefunden.');
             return;
         }
-        
+
+        // show an immediate breadcrumb loading placeholder
+        const bc = document.getElementById('breadcrumbCategory');
+        if (bc) bc.textContent = 'Lädt…';
+
         // Load service details
-        await loadServiceDetail(seoUrl);
-        
-        // Load related services
-        await loadRelatedServices();
-        
-        // Initialize navigation
-        initializeNavigation();
-        
+        const currentService = await loadServiceDetail(seoUrl);
+
+        if (currentService) {
+            await loadRelatedServices(currentService);
+        }
+
     } catch (error) {
         console.error('Error initializing service detail:', error);
         showError('Fehler beim Laden der Service-Details.');
@@ -36,33 +43,54 @@ async function loadServiceDetail(seoUrl) {
         if (!response.ok) {
             throw new Error('Service not found');
         }
-        
+
         const service = await response.json();
+        // update breadcrumb as early as possible so the category appears before full rendering
+        try {
+            updateBreadcrumb(service);
+        } catch (e) {
+            // ignore breadcrumb errors
+            console.warn('breadcrumb update failed early', e);
+        }
         displayServiceDetail(service);
         updatePageMeta(service);
-        
+        return service;
+
     } catch (error) {
         console.error('Error loading service detail:', error);
         showError('Service konnte nicht geladen werden.');
+        return null;
     }
 }
 
 function displayServiceDetail(service) {
     const contentContainer = document.getElementById('serviceDetailContent');
     if (!contentContainer) return;
-    
+
     // Update breadcrumb
     updateBreadcrumb(service);
-    
+
+    const hasPricingOptions = Array.isArray(service.pricing_options) && service.pricing_options.length > 0;
+    const hasUpgradeOptions = Array.isArray(service.upgrade_options) && service.upgrade_options.length > 0;
+    const priceHeaderHtml = renderPriceHeader(service);
+    const durationText = getDisplayDurationText(service.duration);
+    const pricingOptionsHtml = (hasPricingOptions || hasUpgradeOptions) ? renderPricingOptions(service) : '';
+    const imageUrl = getServiceImageUrl(service);
+    const headerClass = imageUrl ? 'service-detail-header has-image' : 'service-detail-header';
+
     // Create service detail HTML
     const html = `
-        <div class="service-detail-header">
+        <div class="${headerClass}">
+            ${imageUrl ? `
+            <div class="service-detail-image">
+                <img src="${imageUrl}" alt="${service.name}">
+            </div>` : ''}
             <div class="service-detail-info">
                 <h1 class="service-detail-title">${service.name}</h1>
                 <div class="service-detail-meta">
                     <div class="meta-item">
                         <i class="fas fa-clock"></i>
-                        <span>${service.duration} Minuten</span>
+                        <span>${durationText}</span>
                     </div>
                     <div class="meta-item">
                         <i class="fas fa-tag"></i>
@@ -75,60 +103,136 @@ function displayServiceDetail(service) {
                 </div>
             </div>
             <div class="service-detail-price">
-                <span class="price-value">€${service.price}</span>
-                <span class="price-label">pro Behandlung</span>
+                ${priceHeaderHtml}
             </div>
         </div>
         
         <div class="service-detail-description">
             ${service.description}
         </div>
+        ${pricingOptionsHtml}
         
+        ${renderServiceDetails(service)}
+    `;
+
+    contentContainer.innerHTML = html;
+
+    adjustServiceDetailHeader(contentContainer);
+}
+
+function adjustServiceDetailHeader(container) {
+    const infoContainer = container.querySelector('.service-detail-info');
+    const metaContainer = container.querySelector('.service-detail-meta');
+    const priceContainer = container.querySelector('.service-detail-price');
+
+    if (!infoContainer || !priceContainer) {
+        return;
+    }
+
+    const priceLabel = priceContainer.querySelector('.price-label');
+    if (metaContainer && priceLabel && !metaContainer.contains(priceLabel)) {
+        metaContainer.appendChild(priceLabel);
+    }
+
+    const title = infoContainer.querySelector('.service-detail-title');
+    const priceValue = priceContainer.querySelector('.price-value');
+
+    if (title && priceValue) {
+        let headingRow = infoContainer.querySelector('.service-detail-heading');
+        if (!headingRow) {
+            headingRow = document.createElement('div');
+            headingRow.className = 'service-detail-heading';
+            infoContainer.insertBefore(headingRow, title);
+        }
+
+        if (!headingRow.contains(title)) {
+            headingRow.appendChild(title);
+        }
+
+        if (!headingRow.contains(priceValue)) {
+            headingRow.appendChild(priceValue);
+        }
+    }
+
+    const variantLines = priceContainer.querySelectorAll('.price-variant-line, .price-upgrade-line');
+
+    if (variantLines.length === 0) {
+        priceContainer.remove();
+    } else {
+        infoContainer.appendChild(priceContainer);
+    }
+}
+
+function renderServiceDetails(service) {
+    const defaultFeatures = [
+        'Professionelle Durchführung',
+        'Qualifizierte Fachkräfte',
+        'Hochwertige Produkte',
+        'Entspannte Atmosphäre',
+        'Individuelle Beratung',
+        'Hygienische Standards'
+    ];
+
+    const features = Array.isArray(service.detail_features) && service.detail_features.length > 0
+        ? service.detail_features
+        : defaultFeatures;
+
+    const featureItems = features.map(feature => `
+        <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <span>${feature}</span>
+        </div>
+    `).join('');
+
+    return `
         <div class="service-features">
             <h3><i class="fas fa-star"></i> Behandlungsdetails</h3>
             <div class="features-grid">
-                <div class="feature-item">
-                    <i class="fas fa-check-circle"></i>
-                    <span>Professionelle Durchführung</span>
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-check-circle"></i>
-                    <span>Qualifizierte Fachkräfte</span>
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-check-circle"></i>
-                    <span>Hochwertige Produkte</span>
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-check-circle"></i>
-                    <span>Entspannte Atmosphäre</span>
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-check-circle"></i>
-                    <span>Individuelle Beratung</span>
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-check-circle"></i>
-                    <span>Hygienische Standards</span>
-                </div>
+                ${featureItems}
             </div>
         </div>
     `;
-    
-    contentContainer.innerHTML = html;
 }
 
 function updateBreadcrumb(service) {
     const breadcrumbCategory = document.getElementById('breadcrumbCategory');
     const breadcrumbService = document.getElementById('breadcrumbService');
-    
+
     if (breadcrumbCategory) {
-        breadcrumbCategory.textContent = service.category_name;
+        // Create a URL-friendly slug from the category name and link back to the home category anchor
+        const raw = (service.category_name || '').trim();
+        const slug = raw
+            .toLowerCase()
+            .replace(/ß/g, 'ss')
+            .normalize('NFD')
+            .replace(/\p{Diacritic}/gu, '')
+            .replace(/[^a-z0-9\s-]/g, '')
+            .trim()
+            .replace(/\s+/g, '-');
+        const href = slug ? `/#services-${slug}` : '/#services';
+
+        // Hide the separator before the category while empty to avoid showing an orphaned '/'
+        const sep = breadcrumbCategory.previousElementSibling;
+        if (sep && sep.classList && sep.classList.contains('separator')) {
+            sep.style.display = raw ? '' : 'none';
+        }
+
+        breadcrumbCategory.innerHTML = raw ? `<a href="${href}">${escapeHtml(raw)}</a>` : '';
     }
-    
+
     if (breadcrumbService) {
         breadcrumbService.textContent = service.name;
     }
+}
+
+// small HTML-escape helper for safety
+function escapeHtml(unsafe) {
+    return String(unsafe)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
 }
 
 function updatePageMeta(service) {
@@ -137,37 +241,58 @@ function updatePageMeta(service) {
     if (pageTitle) {
         pageTitle.textContent = service.meta_title || `${service.name} - Wellness Oase`;
     }
-    
+
     // Update document title
     document.title = service.meta_title || `${service.name} - Wellness Oase`;
-    
+
     // Update meta description
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription && service.meta_description) {
         metaDescription.setAttribute('content', service.meta_description);
     }
+
+    const canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (canonicalLink) {
+        try {
+            const origin = (window.location && window.location.origin)
+                ? window.location.origin.replace(/\/+$/, '')
+                : 'https://olgasmobilewellnessbehandlungen.de';
+            const slug = (service && service.seo_url) ? String(service.seo_url).replace(/^\/+/, '') : '';
+            const canonicalUrl = slug ? `${origin}/service/${slug}` : `${origin}${window.location ? window.location.pathname : '/service'}`;
+            canonicalLink.setAttribute('href', canonicalUrl);
+        } catch (err) {
+            console.warn('Failed to update canonical link', err);
+        }
+    }
 }
 
-async function loadRelatedServices() {
+async function loadRelatedServices(currentService) {
+    if (!currentService) {
+        return;
+    }
+
     try {
         const response = await fetch('/api/services');
         if (!response.ok) {
             throw new Error('Failed to fetch related services');
         }
-        
+
         const allServices = await response.json();
-        
-        // Get current service URL to exclude it
-        const pathParts = window.location.pathname.split('/');
-        const currentSeoUrl = pathParts[pathParts.length - 1];
-        
-        // Filter out current service and limit to 3 related services
-        const relatedServices = allServices
-            .filter(service => service.seo_url !== currentSeoUrl)
-            .slice(0, 3);
-        
-        displayRelatedServices(relatedServices);
-        
+
+        // Baue eine rotierbare Liste von Kandidaten auf
+        const rotationList = buildRelatedRotationList(allServices, currentService);
+
+        const relatedGrid = document.getElementById('relatedServicesGrid');
+        const chunkSize = Math.max(1, parseInt(relatedGrid?.dataset?.rotationChunk || '3', 10));
+        const intervalMs = Math.max(1500, parseInt(relatedGrid?.dataset?.rotationInterval || '15000', 10));
+
+        // Wenn wir nicht genug Services für Rotation haben, einfach anzeigen
+        if (rotationList.length <= chunkSize) {
+            displayRelatedServices(rotationList);
+        } else {
+            startRelatedServicesRotation(rotationList, chunkSize, intervalMs);
+        }
+
     } catch (error) {
         console.error('Error loading related services:', error);
         // Don't show error for related services, just hide the section
@@ -187,30 +312,246 @@ function displayRelatedServices(services) {
         }
         return;
     }
-    
-    let html = '';
-    services.forEach(service => {
-        html += createServiceCard(service);
+
+    // Wenn Grid gerade ausgeblendet wird, DOM-Update erst nach dem Fade-Out machen
+    const doUpdate = () => {
+        let html = '';
+        services.forEach(service => {
+            html += createServiceCard(service);
+        });
+        relatedGrid.innerHTML = html;
+        addServiceCardListeners();
+    };
+
+    if (relatedGrid.classList.contains('is-fading-out')) {
+        // Warte auf Ende der Transition, dann Inhalt tauschen und wieder einblenden
+        const onFadeOutEnd = (e) => {
+            if (e.propertyName !== 'opacity') return;
+            relatedGrid.removeEventListener('transitionend', onFadeOutEnd);
+            doUpdate();
+            // im nächsten Frame einblenden
+            requestAnimationFrame(() => {
+                relatedGrid.classList.remove('is-fading-out');
+                relatedGrid.classList.add('is-fading-in');
+                // Nach Ende des Einblendens Klasse entfernen
+                const onFadeInEnd = (ev) => {
+                    if (ev.propertyName !== 'opacity') return;
+                    relatedGrid.removeEventListener('transitionend', onFadeInEnd);
+                    relatedGrid.classList.remove('is-fading-in');
+                };
+                relatedGrid.addEventListener('transitionend', onFadeInEnd);
+            });
+        };
+        relatedGrid.addEventListener('transitionend', onFadeOutEnd);
+    } else {
+        // Kein laufender Fade: direkt aktualisieren
+        doUpdate();
+    }
+}
+
+function selectRelatedServices(allServices, currentService) {
+    if (!Array.isArray(allServices) || !currentService) {
+        return [];
+    }
+
+    const normalizedCategory = (currentService.category_name || '').trim().toLowerCase();
+    const currentId = currentService.id;
+    const currentSeo = currentService.seo_url;
+
+    const candidates = allServices.filter(service => {
+        if (!service) {
+            return false;
+        }
+        if (currentId != null && service.id === currentId) {
+            return false;
+        }
+        if (currentSeo && service.seo_url === currentSeo) {
+            return false;
+        }
+        return true;
     });
-    
-    relatedGrid.innerHTML = html;
-    
-    // Add click event listeners
-    addServiceCardListeners();
+
+    if (candidates.length === 0) {
+        return [];
+    }
+
+    const sameCategory = [];
+    const otherCategory = [];
+
+    candidates.forEach(service => {
+        const candidateCategory = (service.category_name || '').trim().toLowerCase();
+        if (normalizedCategory && candidateCategory === normalizedCategory) {
+            sameCategory.push(service);
+        } else {
+            otherCategory.push(service);
+        }
+    });
+
+    const shuffledSame = shuffleArray(sameCategory);
+    const shuffledOther = shuffleArray(otherCategory);
+
+    if (shuffledOther.length === 0) {
+        return shuffledSame.slice(0, 3);
+    }
+
+    const selected = [];
+    const allowedSame = Math.min(2, shuffledSame.length);
+
+    for (let i = 0; i < allowedSame; i += 1) {
+        selected.push(shuffledSame[i]);
+    }
+
+    let otherIndex = 0;
+    while (selected.length < 3 && otherIndex < shuffledOther.length) {
+        selected.push(shuffledOther[otherIndex]);
+        otherIndex += 1;
+    }
+
+    if (selected.length < 3) {
+        const remainingSame = shuffledSame.slice(allowedSame);
+        for (let i = 0; i < remainingSame.length && selected.length < 3; i += 1) {
+            selected.push(remainingSame[i]);
+        }
+    }
+
+    if (selected.length < 3) {
+        const remainingOther = shuffledOther.slice(otherIndex);
+        for (let i = 0; i < remainingOther.length && selected.length < 3; i += 1) {
+            selected.push(remainingOther[i]);
+        }
+    }
+
+    return selected;
+}
+
+// --- Rotation für "Weitere Services" ---
+let relatedRotationTimer = null;
+let relatedRotationState = null;
+
+function buildRelatedRotationList(allServices, currentService) {
+    if (!Array.isArray(allServices) || !currentService) return [];
+
+    const normalizedCategory = (currentService.category_name || '').trim().toLowerCase();
+    const currentId = currentService.id;
+    const currentSeo = currentService.seo_url;
+
+    // Kandidaten ohne den aktuellen Service
+    const candidates = allServices.filter(s => s && s.id !== currentId && s.seo_url !== currentSeo);
+    if (candidates.length === 0) return [];
+
+    const sameCategory = [];
+    const otherCategory = [];
+    candidates.forEach(s => {
+        const cat = (s.category_name || '').trim().toLowerCase();
+        if (normalizedCategory && cat === normalizedCategory) sameCategory.push(s); else otherCategory.push(s);
+    });
+
+    const shuffledSame = shuffleArray(sameCategory);
+    const shuffledOther = shuffleArray(otherCategory);
+
+    // Interleave im Verhältnis ca. 2:1 (wie die bisherige Auswahl-Logik)
+    const result = [];
+    let i = 0, j = 0;
+    while (i < shuffledSame.length || j < shuffledOther.length) {
+        for (let k = 0; k < 2 && i < shuffledSame.length; k += 1) {
+            result.push(shuffledSame[i++]);
+        }
+        if (j < shuffledOther.length) {
+            result.push(shuffledOther[j++]);
+        }
+    }
+
+    // Fallback, falls eine Kategorie leer war
+    if (result.length === 0) return shuffleArray(candidates);
+    return result;
+}
+
+function startRelatedServicesRotation(list, chunkSize, intervalMs) {
+    const relatedGrid = document.getElementById('relatedServicesGrid');
+    if (!relatedGrid || !Array.isArray(list) || list.length === 0) return;
+
+    // Bestehenden Timer stoppen
+    if (relatedRotationTimer) {
+        clearInterval(relatedRotationTimer);
+        relatedRotationTimer = null;
+    }
+
+    relatedRotationState = { list, index: 0, chunkSize, intervalMs };
+
+    const renderChunk = () => {
+        if (!relatedRotationState) return;
+        const { list: L, index: idx, chunkSize: c } = relatedRotationState;
+        const items = [];
+        for (let n = 0; n < c; n += 1) {
+            items.push(L[(idx + n) % L.length]);
+        }
+        // Erst ausblenden, dann Inhalt setzen (displayRelatedServices kümmert sich um das Einblenden)
+        relatedGrid.classList.add('is-fading-out');
+        // Leichte Verzögerung, damit die Klasse wirksam wird
+        requestAnimationFrame(() => {
+            displayRelatedServices(items);
+        });
+        relatedRotationState.index = (idx + c) % L.length; // als Seite rotieren
+    };
+
+    renderChunk();
+    relatedRotationTimer = setInterval(renderChunk, intervalMs);
+
+    // Pause bei Hover über dem Grid
+    const pause = () => { if (relatedRotationTimer) { clearInterval(relatedRotationTimer); relatedRotationTimer = null; } };
+    const resume = () => { if (!relatedRotationTimer) { relatedRotationTimer = setInterval(renderChunk, intervalMs); } };
+
+    relatedGrid.addEventListener('mouseenter', pause);
+    relatedGrid.addEventListener('mouseleave', resume);
+}
+
+function shuffleArray(items) {
+    if (!Array.isArray(items)) {
+        return [];
+    }
+
+    const array = [...items];
+    for (let i = array.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function getServiceCategoryBadgeClassName(categoryName) {
+    const normalized = (categoryName || '').toLowerCase();
+
+    if (normalized.includes('fuß') || normalized.includes('fuss')) {
+        return 'service-category service-category--fusspflege';
+    }
+
+    if (normalized.includes('manik')) {
+        return 'service-category service-category--manikuere';
+    }
+
+    return 'service-category service-category--massagen';
 }
 
 function createServiceCard(service) {
     const shortDescription = truncateText(stripHtml(service.description), 120);
-    
+    const priceLabel = formatServiceCardPrice(service);
+    const imageUrl = getServiceImageUrl(service);
+    const categoryBadgeClass = getServiceCategoryBadgeClassName(service.category_name);
+    const durationText = getDisplayDurationText(service.duration);
+
     return `
         <div class="service-card" data-service-id="${service.id}" data-seo-url="${service.seo_url}">
+            ${imageUrl ? `
+            <div class="service-card-image">
+                <img src="${imageUrl}" alt="${service.name}" loading="lazy">
+            </div>` : ''}
             <div class="service-header">
-                <span class="service-category">${service.category_name}</span>
-                <span class="service-price">€${service.price}</span>
+                <span class="${categoryBadgeClass}">${service.category_name}</span>
+                <span class="service-price">${priceLabel}</span>
             </div>
             <h3 class="service-title">${service.name}</h3>
             <div class="service-duration">
-                <i class="fas fa-clock"></i> ${service.duration} Minuten
+                <i class="fas fa-clock"></i> ${durationText}
             </div>
             <p class="service-description">${shortDescription}</p>
             <div class="service-footer">
@@ -224,27 +565,29 @@ function createServiceCard(service) {
 
 function addServiceCardListeners() {
     const serviceCards = document.querySelectorAll('.service-card');
-    
+
     serviceCards.forEach(card => {
-        card.addEventListener('click', function() {
+        if (card.dataset.listenersAttached === 'true') {
+            return;
+        }
+
+        card.addEventListener('click', function () {
             const seoUrl = this.dataset.seoUrl;
             if (seoUrl) {
                 window.location.href = `/service/${seoUrl}`;
             }
         });
-    });
-}
 
-function initializeNavigation() {
-    const navToggle = document.querySelector('.nav-toggle');
-    const navMenu = document.querySelector('.nav-menu');
-    
-    if (navToggle && navMenu) {
-        navToggle.addEventListener('click', function() {
-            navMenu.classList.toggle('active');
-            this.classList.toggle('active');
+        card.addEventListener('mouseenter', function () {
+            this.style.transform = 'translateY(-10px)';
         });
-    }
+
+        card.addEventListener('mouseleave', function () {
+            this.style.transform = 'translateY(0)';
+        });
+
+        card.dataset.listenersAttached = 'true';
+    });
 }
 
 // Utility functions
@@ -257,6 +600,340 @@ function stripHtml(html) {
 function truncateText(text, maxLength) {
     if (text.length <= maxLength) return text;
     return text.substring(0, maxLength).trim() + '...';
+}
+
+function getSortedPricingOptions(service) {
+    if (!Array.isArray(service.pricing_options)) {
+        return [];
+    }
+    return [...service.pricing_options].sort((a, b) => (a.price || 0) - (b.price || 0));
+}
+
+function formatServiceCardPrice(service) {
+    const options = getSortedPricingOptions(service);
+    if (options.length > 1) {
+        const lowest = options[0];
+        const formatted = formatEuro(getOptionPriceValue(lowest, service));
+        return formatted ? `ab ${formatted}` : 'Preis auf Anfrage';
+    }
+
+    if (options.length === 1) {
+        const formatted = formatEuro(getOptionPriceValue(options[0], service));
+        return formatted || 'Preis auf Anfrage';
+    }
+
+    const baseFormatted = formatEuro(typeof service.price === 'number' ? service.price : null);
+    return baseFormatted || 'Preis auf Anfrage';
+}
+
+function getBasePrice(service, options) {
+    if (options.length > 0 && typeof options[0].price === 'number') {
+        return options[0].price;
+    }
+    return typeof service.price === 'number' ? service.price : null;
+}
+
+function getBaseDuration(service, options) {
+    if (options.length > 0 && typeof options[0].duration === 'number') {
+        return options[0].duration;
+    }
+    return typeof service.duration === 'number' ? service.duration : null;
+}
+
+function getOptionPriceValue(option, service) {
+    if (option && typeof option.price === 'number') {
+        return option.price;
+    }
+    return typeof service.price === 'number' ? service.price : null;
+}
+
+function getOptionDurationValue(option, service) {
+    if (option && typeof option.duration === 'number') {
+        return option.duration;
+    }
+    return typeof service.duration === 'number' ? service.duration : null;
+}
+
+function formatEuro(value) {
+    if (typeof value !== 'number' || !isFinite(value)) {
+        return '';
+    }
+    return `${euroFormatter.format(value)} €`;
+}
+
+function formatDeltaEuro(delta) {
+    if (typeof delta !== 'number' || !isFinite(delta) || delta === 0) {
+        return '';
+    }
+    const sign = delta > 0 ? '+' : '';
+    return `${sign}${euroFormatter.format(Math.abs(delta))} €`;
+}
+
+function getPriceDelta(option, basePrice) {
+    if (!option) {
+        return null;
+    }
+    if (typeof option.price_delta === 'number') {
+        return option.price_delta;
+    }
+    if (typeof option.price === 'number' && typeof basePrice === 'number') {
+        const delta = option.price - basePrice;
+        if (delta > 0) {
+            return delta;
+        }
+        if (delta < 0 && option.price > 0) {
+            return option.price;
+        }
+        return 0;
+    }
+    return typeof option.price === 'number' ? option.price : null;
+}
+
+function getDurationDelta(option, baseDuration) {
+    if (!option || typeof option.duration !== 'number') {
+        return null;
+    }
+    if (typeof baseDuration !== 'number') {
+        return null;
+    }
+    const delta = option.duration - baseDuration;
+    return delta !== 0 ? delta : 0;
+}
+
+function formatDurationValue(duration) {
+    if (typeof duration !== 'number' || !isFinite(duration)) {
+        return '';
+    }
+    return `${duration} Min`;
+}
+
+function formatDurationDelta(delta) {
+    if (typeof delta !== 'number' || !isFinite(delta) || delta === 0) {
+        return '';
+    }
+    const sign = delta > 0 ? '+' : '';
+    return `${sign}${Math.abs(delta)} Min`;
+}
+
+function renderPricingOptions(service) {
+    const options = getSortedPricingOptions(service);
+    const upgrades = getUpgradeOptions(service);
+    if (options.length === 0 && upgrades.length === 0) {
+        return '';
+    }
+
+    const basePrice = getBasePrice(service, options);
+    const baseDuration = getBaseDuration(service, options);
+
+    // Basis absolut anzeigen, weitere Optionen als Delta (+€) und Basisdauer
+    const optionItems = options.map((option, index) => {
+        const isBase = index === 0;
+        const optionPriceValue = getOptionPriceValue(option, service);
+        const optionDurationValue = getOptionDurationValue(option, service);
+        const priceDelta = getPriceDelta(option, basePrice);
+        const durationDelta = getDurationDelta(option, baseDuration);
+
+        const priceText = isBase
+            ? (formatEuro(optionPriceValue) || 'Preis auf Anfrage')
+            : (formatDeltaEuro(priceDelta) || (typeof basePrice !== 'number' ? formatEuro(optionPriceValue) : ''));
+
+        const durationText = isBase
+            ? formatDurationValue(optionDurationValue)
+            : (formatDurationDelta(durationDelta)
+                || (typeof baseDuration === 'number' ? formatDurationValue(baseDuration) : formatDurationValue(optionDurationValue)));
+
+        const detailParts = [priceText, durationText].filter(Boolean);
+        const detailText = detailParts.join(' · ');
+
+        return `
+            <li class="pricing-option-item">
+                <strong>${option.label}</strong>
+                ${detailText ? `<span class="pricing-option-details">${detailText}</span>` : ''}
+                ${option.description ? `<p class="pricing-option-description">${option.description}</p>` : ''}
+            </li>
+        `;
+    }).join('');
+
+    const upgradeItems = upgrades.map(option => {
+        // Upgrades weiterhin als Delta darstellen, sofern Base vorhanden
+        const priceDelta = getPriceDelta(option, basePrice);
+        const durationDelta = getDurationDelta(option, baseDuration);
+        const optionPriceValue = getOptionPriceValue(option, service);
+        const optionDurationValue = getOptionDurationValue(option, service);
+
+        const priceText = formatDeltaEuro(priceDelta)
+            || (typeof basePrice !== 'number' ? formatEuro(optionPriceValue) : '');
+        const durationText = formatDurationDelta(durationDelta)
+            || (typeof baseDuration !== 'number' ? formatDurationValue(optionDurationValue) : '');
+
+        const detailParts = [priceText, durationText].filter(Boolean);
+        const detailText = detailParts.join(' · ');
+
+        return `
+            <li class="pricing-option-item pricing-upgrade-item">
+                <div class="pricing-upgrade-header">
+                    <span class="price-upgrade-badge"><i class="fas fa-plus-circle"></i> Upgrade</span>
+                    <strong>${option.label}</strong>
+                </div>
+                ${detailText ? `<span class="pricing-option-details">${detailText}</span>` : ''}
+                ${option.description ? `<p class="pricing-option-description">${option.description}</p>` : ''}
+            </li>
+        `;
+    }).join('');
+
+    return `
+        <div class="pricing-options">
+            <h3><i class="fas fa-euro-sign"></i> Preisoptionen</h3>
+            ${optionItems ? `<ul class="pricing-option-list">${optionItems}</ul>` : ''}
+            ${upgradeItems ? `<div class="pricing-upgrade-separator"></div><ul class="pricing-option-list pricing-upgrade-list">${upgradeItems}</ul>` : ''}
+        </div>
+    `;
+}
+
+function renderPriceHeader(service) {
+    const options = getSortedPricingOptions(service);
+    const upgrades = getUpgradeOptions(service);
+    const basePrice = getBasePrice(service, options);
+    const baseDuration = getBaseDuration(service, options);
+    let html = '';
+
+    if (options.length > 0) {
+        const primary = options[0];
+        const primaryPrice = formatEuro(getOptionPriceValue(primary, service)) || 'Preis auf Anfrage';
+        const primaryDuration = formatDurationValue(getOptionDurationValue(primary, service));
+        html += `
+            <span class="price-value">${primaryPrice}</span>
+            <span class="price-label">${primary.label}${primaryDuration ? ` · ${primaryDuration}` : ''}</span>
+        `;
+
+        const secondary = options.slice(1).map(option => {
+            // Sekundäre Varianten als Delta und Basisdauer anzeigen
+            const priceDelta = getPriceDelta(option, basePrice);
+            const durationDelta = getDurationDelta(option, baseDuration);
+            const optionPriceValue = getOptionPriceValue(option, service);
+            const optionDurationValue = getOptionDurationValue(option, service);
+            const priceText = formatDeltaEuro(priceDelta)
+                || (typeof basePrice !== 'number' ? formatEuro(optionPriceValue) : '');
+            const durationText = formatDurationDelta(durationDelta)
+                || (typeof baseDuration === 'number' ? formatDurationValue(baseDuration) : formatDurationValue(optionDurationValue));
+            const detailParts = [priceText, durationText].filter(Boolean);
+            const detailText = detailParts.join(' · ') || '—';
+            return `
+                <span class="price-variant-line">
+                    <span class="price-variant-label">${option.label}</span>
+                    <span class="price-variant-value">${detailText}</span>
+                </span>
+            `;
+        }).join('');
+
+        html += secondary;
+    } else if (typeof service.price === 'number') {
+        const baseDurationText = formatDurationValue(typeof service.duration === 'number' ? service.duration : null);
+        html += `
+            <span class="price-value">${formatEuro(service.price)}</span>
+        `;
+        // Nur anzeigen, wenn eine numerische Dauer vorhanden ist
+        if (baseDurationText) {
+            html += `
+                <span class="price-label">Standard · ${baseDurationText}</span>
+            `;
+        }
+    }
+
+    if (upgrades.length > 0) {
+        const upgradeLines = upgrades.map(option => {
+            const priceDelta = getPriceDelta(option, basePrice);
+            const durationDelta = getDurationDelta(option, baseDuration);
+            const optionPriceValue = getOptionPriceValue(option, service);
+            const optionDurationValue = getOptionDurationValue(option, service);
+            const priceText = formatDeltaEuro(priceDelta)
+                || (typeof basePrice !== 'number' ? formatEuro(optionPriceValue) : '');
+            const durationText = formatDurationDelta(durationDelta)
+                || (typeof baseDuration !== 'number' ? formatDurationValue(optionDurationValue) : '');
+            const detailParts = [priceText, durationText].filter(Boolean);
+            const detailText = detailParts.join(' · ') || '—';
+            return `
+                <span class="price-variant-line price-upgrade-line">
+                    <span class="price-variant-label">
+                        <span class="price-upgrade-badge"><i class="fas fa-plus-circle"></i> Upgrade</span>
+                        ${option.label}
+                    </span>
+                    <span class="price-variant-value">${detailText}</span>
+                </span>
+            `;
+        }).join('');
+
+        html += upgradeLines;
+    }
+
+    if (!html) {
+        html = `
+            <span class="price-value">Preis auf Anfrage</span>
+        `;
+    }
+
+    return html;
+}
+
+function getUpgradeOptions(service) {
+    if (!Array.isArray(service.upgrade_options)) {
+        return [];
+    }
+    return [...service.upgrade_options].sort((a, b) => (a.price || 0) - (b.price || 0));
+}
+
+function formatOptionDuration(option, service) {
+    return formatDurationValue(getOptionDurationValue(option, service));
+}
+
+function slugify(text) {
+    return (text || '')
+        .toString()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/ß/g, 'ss')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        || 'service';
+}
+
+function getServiceImageUrl(service) {
+    if (!service) {
+        return '';
+    }
+
+    const imageMap = {
+        'breuss-massage': '/assets/images/breuss-massage-1.jpg',
+        'japanische-lifting-gesichtsmassage': '/assets/images/kobido-japanische-lifting-gesichtsmassage-1.jpg',
+        'maderotherapie-cellulite-massage': '/assets/images/maderotherapie-bodyforming-1.jpg',
+        'kerzenmassage-entspannung': '/assets/images/kerzen-aroma-massage-1.jpg',
+        'bs-spangentechnik': '/assets/images/fusspflege-b-s-spangentechnik-1.jpg',
+        'brasilianische-lymphdrainage': '/assets/images/brasilianische-lymphdrainage-koerper-und-gesicht-400x266-1.jpg',
+        'smart-pedikuere': '/assets/images/smart-pedikuere-1.jpg',
+        'nagelpilzbehandlung-therapie': '/assets/images/fusspilzbehandlung-266x400-1.jpg',
+        'p-shine-methode': '/assets/images/japanische-manikuere-p-shine.jpg',
+        'klassische-manikuere-handpflege': '/assets/images/klassische-manikure.jpg',
+        'manikuere-mit-gel': '/assets/images/manikure-mit-gel.png',
+        'wellness-fussreflexzonenmassage': '/assets/images/fussreflexzonenmassage-1.jpg',
+        'klassische-massage': '/assets/images/klassische-massage-1.jpg',
+        'sportmassage-regeneration': '/assets/images/sportmassage-1.jpg',
+        'aromamassage-aetherische-oele': '/assets/images/aromaoel-massage-1.jpg',
+        'portrait': '/assets/images/portrait-1.jpg'
+    };
+
+    const key = service.seo_url || slugify(service.name);
+    return imageMap[key] || '';
+}
+
+function getDisplayDurationText(duration) {
+    if (typeof duration === 'number' && isFinite(duration)) {
+        return `${duration} Minuten`;
+    }
+    if (typeof duration === 'string' && duration.trim()) {
+        return duration;
+    }
+    return '';
 }
 
 function showError(message) {
@@ -281,7 +958,7 @@ function showError(message) {
 }
 
 // Add scroll effect to header
-window.addEventListener('scroll', function() {
+window.addEventListener('scroll', function () {
     const header = document.querySelector('.header');
     if (window.scrollY > 100) {
         header.style.background = 'rgba(255, 255, 255, 0.98)';

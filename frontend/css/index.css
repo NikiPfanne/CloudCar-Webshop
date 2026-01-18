@@ -1,0 +1,320 @@
+/* Index Page Styles */
+.hero {
+    padding: 120px 0 80px;
+    background: linear-gradient(135deg, var(--color-background) 0%, var(--color-background-alt) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+@media (max-width: 1200px) {
+    .hero {
+        padding-top: calc(120px + 2vw);
+    }
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    color: var(--color-text);
+    margin-bottom: 1rem;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    color: var(--color-text);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-card {
+    background: var(--color-surface-elevated);
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--shadow-strong);
+    transform: rotate(5deg);
+    transition: transform 0.3s ease;
+}
+
+.hero-card:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.hero-card i {
+    font-size: 3rem;
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+}
+
+.hero-card h3 {
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+}
+
+.hero-card p {
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+/* Services Section */
+.services {
+    padding: 80px 0;
+    background: var(--color-background);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    color: var(--color-text);
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-text-soft);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.services-category-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 2.5rem auto 0;
+}
+
+.category-chip {
+    --chip-bg: var(--gradient-soft);
+    --chip-gradient: var(--gradient-accent);
+    --chip-color: var(--color-accent);
+    --chip-contrast: var(--color-accent-contrast);
+    --chip-border: rgba(92, 65, 7, 0.26);
+    --chip-shadow: rgba(131, 108, 10, 0.28);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.4rem;
+    background: var(--chip-bg);
+    color: var(--chip-color);
+    border-radius: 999px;
+    font-weight: 500;
+    /* Echte Border auf transparent stellen, sichtbaren Rand als einheitlichen Inset-Stroke rendern */
+    border: 1px solid transparent;
+    transition: transform 0.25s ease, color 0.25s ease, background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow:
+        inset 0 0 0 1px var(--chip-border),
+        0 14px 28px -20px var(--chip-shadow);
+    position: relative;
+    overflow: hidden;
+    /* Verhindert, dass der Hintergrundverlauf unter der (halbtransparenten) Border liegt
+       und rechts stärker durchscheint */
+    -webkit-background-clip: padding-box;
+    background-clip: padding-box;
+}
+
+.category-chip i {
+    font-size: 0.95rem;
+}
+
+.category-chip:hover,
+.category-chip:focus {
+    background: var(--chip-gradient);
+    color: var(--chip-contrast);
+    transform: translateY(-3px);
+    box-shadow:
+        inset 0 0 0 1px var(--chip-border),
+        0 18px 32px -18px var(--chip-shadow);
+}
+
+/* Im Hover/Focus für Fußpflege nun identische Randdicke (1px) wie die anderen Kategorien */
+.category-chip--fusspflege:hover,
+.category-chip--fusspflege:focus {
+    box-shadow:
+        inset 0 0 0 1px var(--chip-border),
+        0 20px 36px -18px var(--chip-shadow);
+}
+
+.category-chip:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.65);
+    outline-offset: 2px;
+}
+
+.category-chip--fusspflege {
+    /* Flacher, dezenter Basis-Look */
+    --chip-bg: rgba(176, 167, 154, 0.26);
+    --chip-gradient: var(--gradient-footcare);
+    --chip-color: #7C4A18;
+    /* Wärmeres, kontrastreicheres „Silber“ passend zu Icon & Gradient */
+    --chip-border: rgba(200, 188, 174, 0.98);
+    /* basiert auf #C8BCAE (wärmer & dunkler) */
+    --chip-shadow: rgba(176, 167, 154, 0.58);
+    /* basiert auf #B0A79A, stärker für mehr Tiefe */
+    /* Gleiche Randdicke wie andere Kategorien: 1px Inset-Stroke */
+    box-shadow:
+        inset 0 0 0 1px var(--chip-border),
+        0 18px 34px -18px var(--chip-shadow);
+}
+
+.category-chip--manikuere {
+    /* Flacher, dezenter Basis-Look */
+    --chip-bg: rgba(180, 92, 138, 0.16);
+    --chip-gradient: var(--gradient-manicure);
+    --chip-color: #7A2E5A;
+    --chip-border: rgba(180, 92, 138, 0.38);
+    --chip-shadow: rgba(180, 92, 138, 0.42);
+    --chip-contrast: #fff8fb;
+}
+
+.category-chip.is-disabled,
+.category-chip.is-disabled:hover {
+    opacity: 0.45;
+    pointer-events: none;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Contact Section */
+.contact {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--color-background) 0%, rgba(173, 120, 76, 0.85) 100%);
+    /* Leicht abgewandelter, weicher Textschatten nur für die weiße Kontakt-Schrift */
+    --contact-text-shadow-soft: 0 1px 3px rgba(47, 25, 4, 0.3);
+    /* Etwas kräftigerer Schatten für die Kontakt-Icons, für bessere Abhebung auf dem Verlauf */
+    --contact-icon-shadow-soft: 0 2px 5px rgba(47, 25, 4, 0.35);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.contact-info h2 {
+    color: var(--color-accent-contrast);
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 6px rgba(47, 25, 4, 0.4);
+}
+
+.contact-info>p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: var(--color-text-inverse);
+    text-shadow: var(--contact-text-shadow-soft);
+}
+
+.contact-details-heading {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-accent-contrast);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-shadow: var(--contact-text-shadow-soft);
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: var(--color-accent-contrast);
+    margin-top: 0.2rem;
+    text-shadow: var(--contact-icon-shadow-soft);
+}
+
+.contact-item h4 {
+    margin-bottom: 0.5rem;
+    color: var(--color-accent-contrast);
+    text-shadow: var(--contact-text-shadow-soft);
+}
+
+.contact-item p {
+    color: var(--color-text-inverse-muted);
+    text-shadow: var(--contact-text-shadow-soft);
+}
+
+.contact-item a {
+    color: var(--color-text-inverse);
+    font-weight: 500;
+    text-shadow: var(--contact-text-shadow-soft);
+}
+
+.contact-item a:hover {
+    color: #f7e7a8;
+    text-shadow: var(--contact-text-shadow-soft);
+}
+
+.cta-card {
+    background: var(--color-surface-elevated);
+    padding: 3rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--shadow-strong);
+}
+
+.cta-card i {
+    font-size: 3rem;
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+}
+
+.cta-card h3 {
+    color: var(--color-text);
+    margin-bottom: 1rem;
+}
+
+.cta-card p {
+    margin-bottom: 2rem;
+    color: var(--color-text-muted);
+}
+
+.cta-card .btn-primary .fa-phone {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    color: var(--color-surface-elevated);
+}
