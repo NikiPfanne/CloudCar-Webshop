@@ -27,7 +27,10 @@
   "ssl": {
     "defaultDomain": "localhost",
     "strictSNI": true,
-    "protocols": ["TLSv1.2", "TLSv1.3"],
+    "protocols": [
+      "TLSv1.2",
+      "TLSv1.3"
+    ],
     "ciphers": "ECDHE+AESGCM:ECDHE+CHACHA20:DHE+AESGCM:DHE+CHACHA20:!aNULL:!MD5:!DSS"
   },
   "domains": [
