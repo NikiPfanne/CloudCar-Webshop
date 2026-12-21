@@ -1,8 +1,8 @@
 /* Service Detail Page Styles */
 .breadcrumb {
-    background: rgba(241, 209, 241, 0.6);
+    background: rgba(244, 217, 234, 0.6);
     padding: 1rem 0;
-    margin-top: 80px;
+    margin-top: 40px;
 }
 
 .breadcrumb nav {
@@ -17,7 +17,7 @@
 }
 
 .breadcrumb a:hover {
-    color: #a88619;
+    color: var(--color-accent-hover);
 }
 
 .separator {
@@ -42,10 +42,27 @@
     margin-bottom: 3vh;
 }
 
+.service-detail-image-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: stretch;
+    flex: 0 0 auto;
+    width: min(360px, 42%);
+    min-width: 240px;
+}
+
+.service-detail-image-container.has-gallery {
+    grid-template-columns: 72px minmax(0, 1fr);
+    width: min(460px, 50%);
+}
+
 .service-detail-image {
     display: none;
     flex: 0 0 auto;
-    width: min(320px, 40%);
+    width: 100%;
+    height: clamp(240px, 32vw, 320px);
+    aspect-ratio: 4 / 3;
     border-radius: 24px;
     overflow: hidden;
     box-shadow: var(--shadow-strong);
@@ -57,43 +74,101 @@
 
 .service-detail-image img {
     width: 100%;
-    height: auto;
+    height: 100%;
     max-height: 100%;
+    object-fit: cover;
+    object-position: center;
     display: block;
+    transition: transform 0.35s ease;
+}
+
+.service-detail-image:hover img {
+    transform: scale(1.025);
 }
 
 .service-detail-image.image-is-portrait {
-    height: clamp(220px, 40vh, 360px);
-    max-height: 360px;
+    height: clamp(240px, 32vw, 320px);
+    max-height: 320px;
 }
 
-.service-detail-image.image-is-portrait img {
+.service-detail-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.2rem;
+    max-height: clamp(240px, 32vw, 320px);
+}
+
+.gallery-thumb {
+    position: relative;
+    top: 0;
+    appearance: none;
+    background: var(--color-surface);
+    padding: 0;
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    box-shadow: 0 10px 24px rgba(58, 24, 9, 0.12);
+    transition: var(--hover-lift-transition), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-thumb:hover {
+    border-color: var(--color-accent);
+    top: var(--hover-lift-distance);
+    transform: none;
+    box-shadow: 0 16px 28px rgba(58, 24, 9, 0.18);
+}
+
+.gallery-thumb:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px rgba(131, 108, 10, 0.16);
+}
+
+.gallery-thumb.is-active {
+    border-color: var(--color-accent);
+    box-shadow: 0 16px 30px rgba(131, 108, 10, 0.24);
+}
+
+.gallery-thumb img {
+    width: 100%;
     height: 100%;
-    max-height: inherit;
     object-fit: cover;
 }
 
 .service-detail-title {
-    font-size: 2.5rem;
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
     color: var(--color-text);
     margin: 0;
+    line-height: 1.25;
 }
 
 .service-detail-heading {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 1.5rem;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.25rem;
     width: 100%;
 }
 
 .service-detail-heading .service-detail-title {
     flex: 1 1 auto;
-    min-width: 220px;
+    min-width: 200px;
 }
 
 .service-detail-heading .price-value {
     margin-left: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    align-self: flex-start;
+    font-size: 2.6rem;
+    line-height: 1.1;
 }
 
 .service-detail-meta {
@@ -161,6 +236,7 @@
     margin-top: 0.35rem;
     font-size: 0.95rem;
     color: var(--color-text-soft);
+    flex-wrap: wrap;
 }
 
 .price-variant-label {
@@ -175,9 +251,151 @@
 
 .price-upgrade-line {
     border-top: 1px dashed rgba(131, 108, 10, 0.25);
-    padding-top: 0.5rem;
     margin-top: 0.75rem;
     color: rgba(131, 108, 10, 0.8);
+}
+
+.price-upgrade-line.is-selected,
+.pricing-upgrade-item.is-selected {
+    background: rgba(131, 108, 10, 0.08);
+    border-radius: 12px;
+}
+
+.pricing-upgrade-item {
+    position: relative;
+}
+
+.pricing-upgrade-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.pricing-option-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.pricing-option-header .pricing-option-details {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.pricing-option-badge-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: flex-start;
+}
+
+.price-option-badge {
+    position: relative;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(131, 108, 10, 0.12);
+    border: 1px solid rgba(131, 108, 10, 0.3);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: var(--hover-lift-transition), box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.price-option-badge.is-static {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.price-option-badge:hover {
+    top: var(--hover-lift-distance);
+    transform: none;
+    box-shadow: 0 6px 14px rgba(131, 108, 10, 0.2);
+}
+
+.price-option-badge.is-selected {
+    background: rgba(131, 108, 10, 0.3);
+    border-color: rgba(131, 108, 10, 0.5);
+    color: var(--color-text);
+}
+
+.option-status {
+    display: none;
+    color: var(--color-text-muted);
+    margin-left: auto;
+}
+
+.option-status.is-visible {
+    display: inline-flex;
+    align-items: center;
+}
+
+.pricing-upgrade-badge-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: flex-start;
+}
+
+.pricing-upgrade-header .pricing-option-details {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+
+.pricing-upgrade-intro {
+    margin: 1.25rem 0 0.75rem;
+    text-align: left;
+}
+
+.pricing-upgrade-intro h4 {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+    margin-left: auto;
+}
+
+.pricing-upgrade-intro p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+.upgrade-status {
+    display: none;
+    color: var(--color-text-muted);
+    margin-left: auto;
+}
+
+.upgrade-status.is-visible {
+    display: inline-flex;
+    align-items: center;
+}
+
+.pricing-upgrade-total {
+    display: inline-flex;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.pricing-upgrade-combo {
+    margin-top: 0.85rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.pricing-upgrade-combo.is-visible {
+    opacity: 1;
 }
 
 .price-upgrade-line .price-variant-label {
@@ -189,6 +407,8 @@
 }
 
 .price-upgrade-badge {
+    position: relative;
+    top: 0;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -201,10 +421,24 @@
     border-radius: 999px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: var(--hover-lift-transition), box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .price-upgrade-badge i {
     font-size: 0.8rem;
+}
+
+.price-upgrade-badge:hover {
+    top: var(--hover-lift-distance);
+    transform: none;
+    box-shadow: 0 6px 14px rgba(131, 108, 10, 0.2);
+}
+
+.price-upgrade-badge.is-selected {
+    background: rgba(131, 108, 10, 0.35);
+    border-color: rgba(131, 108, 10, 0.55);
+    color: var(--color-text);
 }
 
 .service-detail-description {
@@ -212,6 +446,60 @@
     line-height: 1.8;
     color: var(--color-text-muted);
     margin-bottom: 3rem;
+}
+
+/* Service Image Lightbox */
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.image-lightbox.is-open {
+    display: flex;
+}
+
+.image-lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 12, 9, 0.85);
+}
+
+.image-lightbox__img {
+    position: relative;
+    max-width: min(92vw, 980px);
+    max-height: 88vh;
+    object-fit: contain;
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    z-index: 1;
+}
+
+.image-lightbox__close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.image-lightbox__close:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+body.image-lightbox-open {
+    overflow: hidden;
 }
 
 
@@ -353,6 +641,16 @@
     text-align: center;
 }
 
+.cta-action .btn {
+    transition: var(--hover-lift-transition), color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.contact-cta-card .btn {
+    border: none;
+    text-shadow: none;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
 .cta-hours {
     margin-top: 1rem;
     color: var(--color-text-inverse-muted);
@@ -361,13 +659,24 @@
 
 .related-services {
     padding: 3rem 0;
-    background: rgba(241, 209, 241, 0.5);
+    background: rgba(244, 217, 234, 0.5);
 }
 
 .related-services h2 {
     text-align: center;
     margin-bottom: 3rem;
     color: var(--color-text);
+}
+
+.btn-outline--services {
+    position: relative;
+    top: 0;
+    transition: var(--hover-lift-transition), color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-outline--services:hover {
+    top: var(--hover-lift-distance);
+    transform: none;
 }
 
 /* Sanfte Animation für den Wechsel der "Weitere Services"-Karten */

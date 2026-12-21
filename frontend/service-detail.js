@@ -9,7 +9,50 @@ const euroFormatter = new Intl.NumberFormat('de-DE', {
     maximumFractionDigits: 2
 });
 
-const GOOGLE_REVIEW_URL = 'https://www.google.com/search?q=olgas+mobile+wellnessbehandlungen#vhid=/g/11ysh468_r&vssid=lcl&lrd=0x4797965353868721:0x83a0e7427bad38b7,3';
+const GOOGLE_REVIEW_URL = 'https://g.page/r/CfzpxewckHSHEBM/review';
+
+const SERVICE_IMAGES = {
+    'breuss-massage': '/assets/images/breuss-massage-1.jpg',
+    'japanische-lifting-gesichtsmassage': '/assets/images/kobido-japanische-lifting-gesichtsmassage-1.jpg',
+    'maderotherapie-cellulite-massage': '/assets/images/maderotherapie-bodyforming-1.jpg',
+    'kerzenmassage-entspannung': '/assets/images/kerzen-aroma-massage-1.jpg',
+    'bs-spangentechnik': '/assets/images/fusspflege-b-s-spangentechnik-1.jpg',
+    'brasilianische-lymphdrainage': '/assets/images/brasilianische-lymphdrainage-koerper-und-gesicht-400x266-1.jpg',
+    'smart-pedikuere': '/assets/images/smart-pedikuere-1.jpg',
+    'nagelpilzbehandlung-therapie': '/assets/images/fusspilzbehandlung-266x400-1.jpg',
+    'p-shine-methode': '/assets/images/japanische-manikuere-p-shine.jpg',
+    'klassische-manikuere-handpflege': '/assets/images/klassische-manikure.jpg',
+    'manikuere-mit-gel': '/assets/images/manikure-mit-gel.png',
+    'wellness-fussreflexzonenmassage': '/assets/images/fussreflexzonenmassage-1.jpg',
+    'klassische-massage': '/assets/images/klassische-massage-1.jpg',
+    'sportmassage-regeneration': '/assets/images/sportmassage-1.jpg',
+    'aromamassage-aetherische-oele': '/assets/images/aromaoel-massage-1.jpg',
+    'impulsmassage-bioenergie-tcm': '/assets/images/BEM-massage.jpeg',
+    'vakuum-anticellulite-massage': [
+        '/assets/images/anti-cellulite-massage.jpg',
+        '/assets/images/vakuum-massage.jpg',
+        '/assets/images/vakuum-massage2.jpg'
+
+
+    ],
+    'thermo-waermemassage': '/assets/images/thermo-waerme-massage.jpg',
+    'entspannende-gesichtsmassage': '/assets/images/entspannende-gesichtsmassage.jpg',
+    'entspannende-Gesichtsbehandlung': '/assets/images/entspannende-gesichtsmassage.jpg',
+    'wellness-kombinationsmassage': '/assets/images/wellness-kombinationsmassage-hot-stone.jpg',
+    'nackenmassage': '/assets/images/wellness-kombinationsmassage.jpg',
+    'schroepfmassage': '/assets/images/wellness-kombinationsmassage-schroepfen.jpg',
+    'innovative-anti-aging-gesichtsbehandlung': '/assets/images/kaltplasmabehandlung.jpeg',
+    'portrait': '/assets/images/portrait-1.jpg'
+};
+
+function getServiceImages(service) {
+    if (!service) return [];
+    const key = service.seo_url || slugify(service.name);
+    const entry = SERVICE_IMAGES[key];
+    if (Array.isArray(entry)) return entry;
+    if (entry) return [entry];
+    return [];
+}
 
 async function initializeServiceDetail() {
     try {
@@ -78,14 +121,32 @@ function displayServiceDetail(service) {
     const durationText = getDisplayDurationText(service.duration);
     const pricingOptionsHtml = (hasPricingOptions || hasUpgradeOptions) ? renderPricingOptions(service) : '';
     const imageUrl = getServiceImageUrl(service);
+    const allImages = getServiceImages(service);
+    const hasMultipleImages = allImages.length > 1;
     const headerClass = imageUrl ? 'service-detail-header has-image' : 'service-detail-header';
 
     // Create service detail HTML
     const html = `
         <div class="${headerClass}">
             ${imageUrl ? `
-            <div class="service-detail-image">
-                <img src="${imageUrl}" alt="${service.name}">
+            <div class="service-detail-image-container${hasMultipleImages ? ' has-gallery' : ''}">
+                ${hasMultipleImages ? `
+                <div class="service-detail-gallery" role="list" aria-label="Vorschaubilder zum Service ${service.name}">
+                    ${allImages.map((img, index) => `
+                        <button
+                            type="button"
+                            class="gallery-thumb${img === imageUrl ? ' is-active' : ''}"
+                            data-image-src="${img}"
+                            aria-label="Bild ${index + 1} von ${allImages.length} anzeigen"
+                            aria-pressed="${img === imageUrl ? 'true' : 'false'}">
+                            <img src="${img}" alt="${service.name} – Ansicht ${index + 1}">
+                        </button>
+                    `).join('')}
+                </div>
+                ` : ''}
+                <div class="service-detail-image">
+                    <img src="${imageUrl}" alt="${service.name}">
+                </div>
             </div>` : ''}
             <div class="service-detail-info">
                 <h1 class="service-detail-title">${service.name}</h1>
@@ -96,7 +157,7 @@ function displayServiceDetail(service) {
                     </div>
                     <div class="meta-item">
                         <i class="fas fa-tag"></i>
-                        <span>${service.category_name}</span>
+                        <span>${getServiceCategoryItemName(service.category_name)}</span>
                     </div>
                     <div class="meta-item">
                         <i class="fas fa-calendar"></i>
@@ -119,6 +180,36 @@ function displayServiceDetail(service) {
 
     contentContainer.innerHTML = html;
 
+    const detailImage = contentContainer.querySelector('.service-detail-image img');
+    const galleryThumbs = Array.from(contentContainer.querySelectorAll('.gallery-thumb[data-image-src]'));
+
+    const setActiveImage = (src) => {
+        if (!detailImage || !src) return;
+        detailImage.src = src;
+        galleryThumbs.forEach((thumb) => {
+            const isActive = thumb.getAttribute('data-image-src') === src;
+            thumb.classList.toggle('is-active', isActive);
+            thumb.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+    };
+
+    galleryThumbs.forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+            const nextSrc = thumb.getAttribute('data-image-src');
+            setActiveImage(nextSrc);
+        });
+    });
+
+    window.swapMainImage = setActiveImage;
+
+    // Enable lightbox on service image
+    if (imageUrl && detailImage) {
+        detailImage.style.cursor = 'zoom-in';
+        detailImage.addEventListener('click', function () {
+            openImageLightbox(detailImage.src, service.name);
+        });
+    }
+
     // Populate the separate review CTA section
     const reviewCtaSection = document.querySelector('.review-cta--service');
     if (reviewCtaSection) {
@@ -126,11 +217,9 @@ function displayServiceDetail(service) {
             <div class="container">
                 <div class="cta-card animate-on-scroll">
                     <i class="fas fa-star"></i>
-                    <h2>Ihre Erfahrung ist uns sehr wichtig</h2>
+                    <h2>Ihre Erfahrung ist mir sehr wichtig</h2>
                     <p>
-                        Haben Sie eine Behandlung bei Olga’s mobile Wellness Behandlungen in Anspruch genommen?
-                        Wir würden uns sehr über Ihr Feedback freuen. Mit Ihrer Bewertung unterstützen
-                        Sie andere Kundinnen und Kunden bei ihrer Entscheidung.
+                        Haben Sie eine meiner Wellness-Behandlungen in Anspruch genommen? Ich würde mich sehr über Ihr Feedback freuen. Mit Ihrer Bewertung unterstützen Sie andere Kundinnen und Kunden bei ihrer Entscheidung.
                     </p>
                     <a href="${GOOGLE_REVIEW_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                         Bewertung abgeben
@@ -148,6 +237,254 @@ function displayServiceDetail(service) {
     }
 
     adjustServiceDetailHeader(contentContainer);
+    setupUpgradeToggles(service, contentContainer);
+    setupPricingOptionToggles(service, contentContainer);
+}
+
+function setupUpgradeToggles(service, container) {
+    if (!container || !service) return;
+
+    const upgrades = getUpgradeOptions(service);
+    if (!upgrades.length) return;
+
+    const options = getSortedPricingOptions(service);
+    const basePrice = getBasePrice(service, options);
+    const baseDuration = getBaseDuration(service, options);
+
+    const comboEl = container.querySelector('.pricing-upgrade-combo');
+
+    const selected = new Set();
+
+    const upgradeData = upgrades.map(option => {
+        const priceDelta = getPriceDelta(option, basePrice);
+        const durationDelta = getDurationDelta(option, baseDuration);
+        const optionPriceValue = getOptionPriceValue(option, service);
+        const optionDurationValue = getOptionDurationValue(option, service);
+
+        const priceText = formatDeltaEuro(priceDelta)
+            || (typeof basePrice !== 'number' ? formatEuro(optionPriceValue) : '');
+        const durationText = formatDurationDelta(durationDelta)
+            || (typeof baseDuration !== 'number' ? formatDurationValue(optionDurationValue) : '');
+
+        const detailParts = [priceText, durationText].filter(Boolean);
+        const detailText = detailParts.join(' · ');
+
+        const endPrice = (typeof basePrice === 'number' && typeof priceDelta === 'number')
+            ? formatEuro(basePrice + priceDelta)
+            : '';
+        const endDuration = (typeof baseDuration === 'number' && typeof durationDelta === 'number')
+            ? formatDurationValue(baseDuration + durationDelta)
+            : '';
+        const endParts = [endPrice, endDuration].filter(Boolean);
+        const endText = endParts.join(' · ');
+
+        return { priceDelta, durationDelta, detailText, endText };
+    });
+
+    const updateTotals = () => {
+        const activeIndexes = Array.from(selected);
+        const sumPrice = activeIndexes.reduce((sum, idx) => {
+            const value = upgradeData[idx]?.priceDelta;
+            return typeof value === 'number' ? sum + value : sum;
+        }, 0);
+        const sumDuration = activeIndexes.reduce((sum, idx) => {
+            const value = upgradeData[idx]?.durationDelta;
+            return typeof value === 'number' ? sum + value : sum;
+        }, 0);
+        if (comboEl) {
+            if (activeIndexes.length <= 1) {
+                comboEl.textContent = '';
+                comboEl.classList.remove('is-visible');
+            } else {
+                const totalPrice = (typeof basePrice === 'number' && isFinite(basePrice))
+                    ? formatEuro(basePrice + sumPrice)
+                    : '';
+                const totalDuration = (typeof baseDuration === 'number' && isFinite(baseDuration))
+                    ? formatDurationValue(baseDuration + sumDuration)
+                    : '';
+                const parts = [totalPrice, totalDuration].filter(Boolean);
+                const comboText = parts.length ? parts.join(' · ') : `${activeIndexes.length} Upgrades`;
+                comboEl.textContent = `💎 Kombi-Upgrade: ${comboText}`;
+                comboEl.classList.add('is-visible');
+            }
+        }
+    };
+
+    const updateUpgradeUI = (index) => {
+        const isActive = selected.has(index);
+        const statusText = isActive && upgradeData[index].endText
+            ? `Endpreis: ${upgradeData[index].endText}`
+            : '';
+
+        const badges = container.querySelectorAll(`.price-upgrade-badge[data-upgrade-index="${index}"]`);
+        badges.forEach(badge => {
+            badge.classList.toggle('is-selected', isActive);
+            badge.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+
+        const statusEls = container.querySelectorAll(`.pricing-upgrade-item .upgrade-status`);
+        statusEls.forEach(status => {
+            const parent = status.closest('.pricing-upgrade-item');
+            if (parent && parent.getAttribute('data-upgrade-index') === String(index)) {
+                status.textContent = statusText;
+                status.classList.toggle('is-visible', isActive);
+            }
+        });
+
+        const lines = container.querySelectorAll(`[data-upgrade-index="${index}"]`);
+        lines.forEach(line => {
+            line.classList.toggle('is-selected', isActive);
+        });
+    };
+
+    container.addEventListener('click', (event) => {
+        const target = event.target instanceof Element ? event.target.closest('.price-upgrade-badge') : null;
+        if (!target) return;
+
+        const index = parseInt(target.getAttribute('data-upgrade-index'), 10);
+        if (Number.isNaN(index)) return;
+
+        if (selected.has(index)) {
+            selected.delete(index);
+        } else {
+            selected.add(index);
+        }
+
+        updateUpgradeUI(index);
+        updateTotals();
+    });
+
+    updateTotals();
+}
+
+function getBaseOptionIndex(service, options) {
+    if (!Array.isArray(options) || options.length === 0) {
+        return -1;
+    }
+    if (service && service.seo_url === 'sportmassage-regeneration') {
+        const idx = options.findIndex(option =>
+            option && typeof option.label === 'string' && option.label.toLowerCase().includes('2 zonen'));
+        return idx >= 0 ? idx : 0;
+    }
+    return 0;
+}
+
+function setupPricingOptionToggles(service, container) {
+    if (!container || !service) return;
+
+    const options = getSortedPricingOptions(service);
+    if (!options.length) return;
+
+    const baseIndex = getBaseOptionIndex(service, options);
+    const baseOption = baseIndex >= 0 ? options[baseIndex] : null;
+
+    const priceValueEl = container.querySelector('.service-detail-price .price-value');
+    const priceLabelEl = container.querySelector('.service-detail-price .price-label');
+
+    const basePrice = getOptionPriceValue(baseOption, service);
+    const baseDuration = getOptionDurationValue(baseOption, service);
+    const baseLabel = baseOption?.label || 'Standard';
+
+    let selectedIndex = baseIndex;
+
+    const optionData = options.map(option => {
+        const priceValue = getOptionPriceValue(option, service);
+        const durationValue = getOptionDurationValue(option, service);
+        const endParts = [formatEuro(priceValue), formatDurationValue(durationValue)].filter(Boolean);
+        return { endText: endParts.join(' · ') };
+    });
+
+    const updateHeader = (option) => {
+        if (!priceValueEl) return;
+        const priceValue = getOptionPriceValue(option, service);
+        priceValueEl.textContent = formatEuro(priceValue) || 'Preis auf Anfrage';
+        if (priceLabelEl) {
+            priceLabelEl.remove();
+        }
+    };
+
+    const updateOptionUI = (index) => {
+        const items = container.querySelectorAll('.pricing-option-item[data-option-index]');
+        items.forEach(item => {
+            const itemIndex = parseInt(item.getAttribute('data-option-index'), 10);
+            const isSelected = itemIndex === index;
+            item.classList.toggle('is-selected', isSelected);
+            const badge = item.querySelector('.price-option-badge');
+            if (badge && !badge.classList.contains('is-static')) {
+                badge.classList.toggle('is-selected', isSelected);
+                badge.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            }
+            const status = item.querySelector('.option-status');
+            if (status) {
+                const label = itemIndex === baseIndex ? 'Standardpreis' : 'Endpreis';
+                status.textContent = isSelected ? `${label}: ${optionData[itemIndex]?.endText || ''}` : '';
+                status.classList.toggle('is-visible', isSelected);
+            }
+        });
+    };
+
+    updateHeader(baseOption || service);
+    updateOptionUI(selectedIndex);
+
+    container.addEventListener('click', (event) => {
+        const badge = event.target instanceof Element ? event.target.closest('.price-option-badge') : null;
+        if (!badge || badge.classList.contains('is-static')) return;
+
+        const index = parseInt(badge.getAttribute('data-option-index'), 10);
+        if (Number.isNaN(index)) return;
+
+        if (selectedIndex === index) {
+            selectedIndex = baseIndex;
+        } else {
+            selectedIndex = index;
+        }
+
+        const selectedOption = options[selectedIndex] || baseOption || service;
+        updateHeader(selectedOption);
+        updateOptionUI(selectedIndex);
+    });
+}
+
+function openImageLightbox(imageUrl, altText) {
+    let lightbox = document.querySelector('.image-lightbox');
+    if (!lightbox) {
+        lightbox = document.createElement('div');
+        lightbox.className = 'image-lightbox';
+        lightbox.innerHTML = `
+            <div class="image-lightbox__backdrop" aria-hidden="true"></div>
+            <button class="image-lightbox__close" aria-label="Bild schließen">&times;</button>
+            <img class="image-lightbox__img" alt="">
+        `;
+        document.body.appendChild(lightbox);
+
+        lightbox.addEventListener('click', (event) => {
+            if (event.target.classList.contains('image-lightbox__backdrop') || event.target.classList.contains('image-lightbox__close')) {
+                closeImageLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && lightbox.classList.contains('is-open')) {
+                closeImageLightbox();
+            }
+        });
+    }
+
+    const img = lightbox.querySelector('.image-lightbox__img');
+    if (img) {
+        img.src = imageUrl;
+        img.alt = altText || 'Service Bild';
+    }
+
+    lightbox.classList.add('is-open');
+    document.body.classList.add('image-lightbox-open');
+}
+
+function closeImageLightbox() {
+    const lightbox = document.querySelector('.image-lightbox');
+    if (!lightbox) return;
+    lightbox.classList.remove('is-open');
+    document.body.classList.remove('image-lightbox-open');
 }
 
 function adjustServiceDetailHeader(container) {
@@ -160,8 +497,8 @@ function adjustServiceDetailHeader(container) {
     }
 
     const priceLabel = priceContainer.querySelector('.price-label');
-    if (metaContainer && priceLabel && !metaContainer.contains(priceLabel)) {
-        metaContainer.appendChild(priceLabel);
+    if (priceLabel) {
+        priceLabel.remove();
     }
 
     const title = infoContainer.querySelector('.service-detail-title');
@@ -314,7 +651,7 @@ async function loadRelatedServices(currentService) {
 
         const relatedGrid = document.getElementById('relatedServicesGrid');
         const chunkSize = Math.max(1, parseInt(relatedGrid?.dataset?.rotationChunk || '3', 10));
-        const intervalMs = Math.max(1500, parseInt(relatedGrid?.dataset?.rotationInterval || '15000', 10));
+        const intervalMs = Math.max(1500, parseInt(relatedGrid?.dataset?.rotationInterval || '10000', 10));
 
         // Wenn wir nicht genug Services für Rotation haben, einfach anzeigen
         if (rotationList.length <= chunkSize) {
@@ -403,32 +740,6 @@ function selectRelatedServices(allServices, currentService) {
 
     if (candidates.length === 0) {
         return [];
-    }
-
-    const sameCategory = [];
-    const otherCategory = [];
-
-    candidates.forEach(service => {
-        const candidateCategory = (service.category_name || '').trim().toLowerCase();
-        if (normalizedCategory && candidateCategory === normalizedCategory) {
-            sameCategory.push(service);
-        } else {
-            otherCategory.push(service);
-        }
-    });
-
-    const shuffledSame = shuffleArray(sameCategory);
-    const shuffledOther = shuffleArray(otherCategory);
-
-    if (shuffledOther.length === 0) {
-        return shuffledSame.slice(0, 3);
-    }
-
-    const selected = [];
-    const allowedSame = Math.min(2, shuffledSame.length);
-
-    for (let i = 0; i < allowedSame; i += 1) {
-        selected.push(shuffledSame[i]);
     }
 
     let otherIndex = 0;
@@ -548,6 +859,13 @@ function shuffleArray(items) {
     return array;
 }
 
+function getServiceCategoryItemName(categoryName) {
+    const normalized = (categoryName || '').toLowerCase();
+    if (normalized.includes('gesicht')) return 'Gesichtsbehandlung';
+    if (normalized.includes('massage')) return 'Massage';
+    return categoryName;
+}
+
 function getServiceCategoryBadgeClassName(categoryName) {
     const normalized = (categoryName || '').toLowerCase();
 
@@ -557,6 +875,10 @@ function getServiceCategoryBadgeClassName(categoryName) {
 
     if (normalized.includes('manik')) {
         return 'service-category service-category--manikuere';
+    }
+
+    if (normalized.includes('gesicht')) {
+        return 'service-category service-category--gesichtsbehandlung';
     }
 
     return 'service-category service-category--massagen';
@@ -576,17 +898,23 @@ function createServiceCard(service) {
                 <img src="${imageUrl}" alt="${service.name}" loading="lazy">
             </div>` : ''}
             <div class="service-header">
-                <span class="${categoryBadgeClass}">${service.category_name}</span>
+                <span class="${categoryBadgeClass}">${getServiceCategoryItemName(service.category_name)}</span>
                 <span class="service-price">${priceLabel}</span>
             </div>
             <h3 class="service-title">${service.name}</h3>
             <div class="service-duration">
-                <i class="fas fa-clock"></i> ${durationText}
+                <svg class="service-card-icon service-card-icon--clock" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                    <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg> ${durationText}
             </div>
             <p class="service-description">${shortDescription}</p>
             <div class="service-footer">
                 <span class="service-cta">
-                    Mehr erfahren <i class="fas fa-arrow-right"></i>
+                    Mehr erfahren
+                    <svg class="service-card-icon service-card-icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
                 </span>
             </div>
         </div>
@@ -606,14 +934,6 @@ function addServiceCardListeners() {
             if (seoUrl) {
                 window.location.href = `/service/${seoUrl}`;
             }
-        });
-
-        card.addEventListener('mouseenter', function () {
-            this.style.transform = 'translateY(-10px)';
-        });
-
-        card.addEventListener('mouseleave', function () {
-            this.style.transform = 'translateY(0)';
         });
 
         card.dataset.listenersAttached = 'true';
@@ -754,10 +1074,14 @@ function renderPricingOptions(service) {
 
     const basePrice = getBasePrice(service, options);
     const baseDuration = getBaseDuration(service, options);
+    const baseIndex = getBaseOptionIndex(service, options);
 
     // Basis absolut anzeigen, weitere Optionen als Delta (+€) und Basisdauer
     const optionItems = options.map((option, index) => {
         const isBase = index === 0;
+        if (isBase) {
+            return '';
+        }
         const optionPriceValue = getOptionPriceValue(option, service);
         const optionDurationValue = getOptionDurationValue(option, service);
         const priceDelta = getPriceDelta(option, basePrice);
@@ -775,16 +1099,25 @@ function renderPricingOptions(service) {
         const detailParts = [priceText, durationText].filter(Boolean);
         const detailText = detailParts.join(' · ');
 
+        const badgeHtml = `<span class="price-option-badge" data-option-index="${index}" aria-pressed="false"><i class="fas fa-plus-circle"></i> Upgrade</span>`;
+
         return `
-            <li class="pricing-option-item">
-                <strong>${option.label}</strong>
-                ${detailText ? `<span class="pricing-option-details">${detailText}</span>` : ''}
+            <li class="pricing-option-item" data-option-index="${index}">
+                <div class="pricing-option-header">
+                    <div class="pricing-option-badge-wrap">
+                        ${badgeHtml}
+                    </div>
+                    <strong>${option.label}</strong>
+                    ${detailText ? `<span class="pricing-option-details">${detailText}</span>` : ''}
+                    <span class="option-status" aria-live="polite"></span>
+                </div>
+                
                 ${option.description ? `<p class="pricing-option-description">${option.description}</p>` : ''}
             </li>
         `;
     }).join('');
 
-    const upgradeItems = upgrades.map(option => {
+    const upgradeItems = upgrades.map((option, index) => {
         // Upgrades weiterhin als Delta darstellen, sofern Base vorhanden
         const priceDelta = getPriceDelta(option, basePrice);
         const durationDelta = getDurationDelta(option, baseDuration);
@@ -799,13 +1132,25 @@ function renderPricingOptions(service) {
         const detailParts = [priceText, durationText].filter(Boolean);
         const detailText = detailParts.join(' · ');
 
+        const endPrice = (typeof basePrice === 'number' && typeof priceDelta === 'number')
+            ? formatEuro(basePrice + priceDelta)
+            : '';
+        const endDuration = (typeof baseDuration === 'number' && typeof durationDelta === 'number')
+            ? formatDurationValue(baseDuration + durationDelta)
+            : '';
+        const endParts = [endPrice, endDuration].filter(Boolean);
+        const endText = endParts.join(' · ');
+
         return `
-            <li class="pricing-option-item pricing-upgrade-item">
+            <li class="pricing-option-item pricing-upgrade-item" data-upgrade-index="${index}">
                 <div class="pricing-upgrade-header">
-                    <span class="price-upgrade-badge"><i class="fas fa-plus-circle"></i> Upgrade</span>
+                    <div class="pricing-upgrade-badge-wrap">
+                        <span class="price-upgrade-badge" data-upgrade-index="${index}" aria-pressed="false"><i class="fas fa-plus-circle"></i> Upgrade</span>
+                    </div>
                     <strong>${option.label}</strong>
+                    ${detailText ? `<span class="pricing-option-details">${detailText}</span>` : ''}
+                    <span class="upgrade-status" aria-live="polite"></span>
                 </div>
-                ${detailText ? `<span class="pricing-option-details">${detailText}</span>` : ''}
                 ${option.description ? `<p class="pricing-option-description">${option.description}</p>` : ''}
             </li>
         `;
@@ -813,96 +1158,23 @@ function renderPricingOptions(service) {
 
     return `
         <div class="pricing-options">
-            <h3><i class="fas fa-euro-sign"></i> Preisoptionen</h3>
+            <h3><i class="fas fa-euro-sign"></i> Preisoptionen (bei der Buchung auswählbar)</h3>
             ${optionItems ? `<ul class="pricing-option-list">${optionItems}</ul>` : ''}
-            ${upgradeItems ? `<div class="pricing-upgrade-separator"></div><ul class="pricing-option-list pricing-upgrade-list">${upgradeItems}</ul>` : ''}
+            ${upgradeItems ? `
+                <div class="pricing-upgrade-separator"></div>        
+                <ul class="pricing-option-list pricing-upgrade-list">${upgradeItems}</ul>
+                <div class="pricing-upgrade-combo" aria-live="polite"></div>
+                
+            ` : ''}
         </div>
     `;
 }
 
 function renderPriceHeader(service) {
-    const options = getSortedPricingOptions(service);
-    const upgrades = getUpgradeOptions(service);
-    const basePrice = getBasePrice(service, options);
-    const baseDuration = getBaseDuration(service, options);
-    let html = '';
-
-    if (options.length > 0) {
-        const primary = options[0];
-        const primaryPrice = formatEuro(getOptionPriceValue(primary, service)) || 'Preis auf Anfrage';
-        const primaryDuration = formatDurationValue(getOptionDurationValue(primary, service));
-        html += `
-            <span class="price-value">${primaryPrice}</span>
-            <span class="price-label">${primary.label}${primaryDuration ? ` · ${primaryDuration}` : ''}</span>
-        `;
-
-        const secondary = options.slice(1).map(option => {
-            // Sekundäre Varianten als Delta und Basisdauer anzeigen
-            const priceDelta = getPriceDelta(option, basePrice);
-            const durationDelta = getDurationDelta(option, baseDuration);
-            const optionPriceValue = getOptionPriceValue(option, service);
-            const optionDurationValue = getOptionDurationValue(option, service);
-            const priceText = formatDeltaEuro(priceDelta)
-                || (typeof basePrice !== 'number' ? formatEuro(optionPriceValue) : '');
-            const durationText = formatDurationDelta(durationDelta)
-                || (typeof baseDuration === 'number' ? formatDurationValue(baseDuration) : formatDurationValue(optionDurationValue));
-            const detailParts = [priceText, durationText].filter(Boolean);
-            const detailText = detailParts.join(' · ') || '—';
-            return `
-                <span class="price-variant-line">
-                    <span class="price-variant-label">${option.label}</span>
-                    <span class="price-variant-value">${detailText}</span>
-                </span>
-            `;
-        }).join('');
-
-        html += secondary;
-    } else if (typeof service.price === 'number') {
-        const baseDurationText = formatDurationValue(typeof service.duration === 'number' ? service.duration : null);
-        html += `
-            <span class="price-value">${formatEuro(service.price)}</span>
-        `;
-        // Nur anzeigen, wenn eine numerische Dauer vorhanden ist
-        if (baseDurationText) {
-            html += `
-                <span class="price-label">Standard · ${baseDurationText}</span>
-            `;
-        }
-    }
-
-    if (upgrades.length > 0) {
-        const upgradeLines = upgrades.map(option => {
-            const priceDelta = getPriceDelta(option, basePrice);
-            const durationDelta = getDurationDelta(option, baseDuration);
-            const optionPriceValue = getOptionPriceValue(option, service);
-            const optionDurationValue = getOptionDurationValue(option, service);
-            const priceText = formatDeltaEuro(priceDelta)
-                || (typeof basePrice !== 'number' ? formatEuro(optionPriceValue) : '');
-            const durationText = formatDurationDelta(durationDelta)
-                || (typeof baseDuration !== 'number' ? formatDurationValue(optionDurationValue) : '');
-            const detailParts = [priceText, durationText].filter(Boolean);
-            const detailText = detailParts.join(' · ') || '—';
-            return `
-                <span class="price-variant-line price-upgrade-line">
-                    <span class="price-variant-label">
-                        <span class="price-upgrade-badge"><i class="fas fa-plus-circle"></i> Upgrade</span>
-                        ${option.label}
-                    </span>
-                    <span class="price-variant-value">${detailText}</span>
-                </span>
-            `;
-        }).join('');
-
-        html += upgradeLines;
-    }
-
-    if (!html) {
-        html = `
-            <span class="price-value">Preis auf Anfrage</span>
-        `;
-    }
-
-    return html;
+    const priceText = formatServiceCardPrice(service);
+    return `
+        <span class="price-value">${priceText}</span>
+    `;
 }
 
 function getUpgradeOptions(service) {
@@ -929,31 +1201,11 @@ function slugify(text) {
 }
 
 function getServiceImageUrl(service) {
-    if (!service) {
-        return '';
-    }
-
-    const imageMap = {
-        'breuss-massage': '/assets/images/breuss-massage-1.jpg',
-        'japanische-lifting-gesichtsmassage': '/assets/images/kobido-japanische-lifting-gesichtsmassage-1.jpg',
-        'maderotherapie-cellulite-massage': '/assets/images/maderotherapie-bodyforming-1.jpg',
-        'kerzenmassage-entspannung': '/assets/images/kerzen-aroma-massage-1.jpg',
-        'bs-spangentechnik': '/assets/images/fusspflege-b-s-spangentechnik-1.jpg',
-        'brasilianische-lymphdrainage': '/assets/images/brasilianische-lymphdrainage-koerper-und-gesicht-400x266-1.jpg',
-        'smart-pedikuere': '/assets/images/smart-pedikuere-1.jpg',
-        'nagelpilzbehandlung-therapie': '/assets/images/fusspilzbehandlung-266x400-1.jpg',
-        'p-shine-methode': '/assets/images/japanische-manikuere-p-shine.jpg',
-        'klassische-manikuere-handpflege': '/assets/images/klassische-manikure.jpg',
-        'manikuere-mit-gel': '/assets/images/manikure-mit-gel.png',
-        'wellness-fussreflexzonenmassage': '/assets/images/fussreflexzonenmassage-1.jpg',
-        'klassische-massage': '/assets/images/klassische-massage-1.jpg',
-        'sportmassage-regeneration': '/assets/images/sportmassage-1.jpg',
-        'aromamassage-aetherische-oele': '/assets/images/aromaoel-massage-1.jpg',
-        'portrait': '/assets/images/portrait-1.jpg'
-    };
-
+    if (!service) return '';
     const key = service.seo_url || slugify(service.name);
-    return imageMap[key] || '';
+    const entry = SERVICE_IMAGES[key];
+    if (Array.isArray(entry)) return entry[0];
+    return entry || '';
 }
 
 function getDisplayDurationText(duration) {
@@ -976,10 +1228,10 @@ function showError(message) {
                 <p style="font-size: 1.1rem; margin-bottom: 2rem;">${message}</p>
                 <div>
                     <a href="/" class="btn btn-primary" style="margin-right: 1rem;">
-                        <i class="fas fa-home"></i> Zur Startseite
+                        <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 11 9-7 9 7v9h-6v-6H9v6H3v-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Zur Startseite
                     </a>
                     <button onclick="location.reload()" class="btn btn-outline">
-                        <i class="fas fa-refresh"></i> Seite neu laden
+                        <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 7v5h-5M4 17v-5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9A7 7 0 0 1 18 6.5L20 9M4 15l2 2.5A7 7 0 0 0 18.5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Seite neu laden
                     </button>
                 </div>
             </div>
@@ -991,10 +1243,10 @@ function showError(message) {
 window.addEventListener('scroll', function () {
     const header = document.querySelector('.header');
     if (window.scrollY > 100) {
-        header.style.background = 'rgba(255, 255, 255, 0.98)';
+        header.style.setProperty('--header-background', '#fffafd');
         header.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.15)';
     } else {
-        header.style.background = 'rgba(255, 255, 255, 0.95)';
+        header.style.setProperty('--header-background', '#fffafd');
         header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
     }
 });

@@ -1,8 +1,7 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Olgas mobile Wellness: Massage, Fußpflege & Maniküre</title>
 
@@ -13,6 +12,9 @@
 
         <link rel="canonical"
             href="https://olgasmobilewellnessbehandlungen.de/">
+
+        <link rel="preload" href="/assets/images/salon/liege6.jpeg"
+            as="image" fetchpriority="high">
 
         <meta property="og:url"
             content="https://olgasmobilewellnessbehandlungen.de/">
@@ -25,26 +27,33 @@
             content="https://olgasmobilewellnessbehandlungen.de/assets/images/icon/leaf.svg">
 
         <!-- Google Fonts und Material Icons -->
-        <link rel="preload" href="/assets/css/font-awesome.css" as="style"
-            onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet"
-                href="/assets/css/font-awesome.css"></noscript>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet">
 
-        <link rel="preload" href="/css/base.css" as="style">
-        <link rel="preload" href="/css/index.css" as="style">
-        <link rel="preload" href="/css/responsive.css" as="style">
+        <link rel="preload" href="/assets/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="/assets/css/font-awesome.css">
 
-        <link rel="stylesheet" href="/css/base.css">
-        <link rel="stylesheet" href="/css/index.css">
-        <link rel="stylesheet" href="/css/responsive.css">
+        <link rel="preload" href="/css/base.css?v=20261106-21" as="style">
+        <link rel="preload" href="/css/index.css?v=20261106-28" as="style">
+        <link rel="preload" href="/css/responsive.css?v=20261106-5" as="style">
+
+        <link rel="stylesheet" href="/css/base.css?v=20261106-21">
+        <link rel="stylesheet" href="/css/index.css?v=20261106-28">
+        <link rel="stylesheet" href="/css/responsive.css?v=20261106-5">
         <script>
+            if (navigator.userAgent.toLowerCase().includes('firefox')) {
+                document.documentElement.classList.add('is-firefox');
+            }
             if ('scrollRestoration' in history) {
                 history.scrollRestoration = 'manual';
             }
         </script>
-        <link rel="icon" href="/assets/images/icon/leaf.svg"
+        <link rel="icon" href="/assets/images/icon/Logo.svg"
             type="image/svg+xml">
-        <script src="/mobile.js" defer></script>
+        <script src="/mobile.js?v=20261106-2" defer></script>
         <script>
             (function () {
                 function loadAnalytics() {
@@ -64,38 +73,39 @@
             })();
         </script>
     </head>
-    <body>
-        <svg width="0" height="0" aria-hidden="true">
-            <filter id="shadow" x="-1.5" y="-1.5" width="4" height="4"
-                color-interpolation-filters="sRGB"
-                primitiveUnits="objectBoundingBox">
-                <fegaussianblur in="SourceAlpha" stdDeviation="0.55"
-                    result="blur"></fegaussianblur>
-                <feoffset in="blur" dx="0.35" dy="0.4"
-                    result="offsetBlur"></feoffset>
-                <feturbulence type="fractalNoise" baseFrequency="0.85"
-                    numOctaves="3" seed="11" result="noise"></feturbulence>
-                <fedisplacementmap in="offsetBlur" in2="noise"
-                    scale="1.2" xChannelSelector="R"
-                    yChannelSelector="G"
-                    result="distortedShadow"></fedisplacementmap>
-                <fecomponenttransfer in="distortedShadow"
-                    result="shadow">
-                    <fefunca type="linear" slope="1.45"></fefunca>
-                </fecomponenttransfer>
-                <femerge>
-                    <femergenode in="shadow"></femergenode>
-                    <femergenode in="SourceGraphic"></femergenode>
-                </femerge>
-            </filter>
-        </svg>
+    <body class="home-page">
         <!-- Header -->
         <header class="header">
             <nav class="navbar">
                 <div class="nav-container">
                     <div class="nav-logo">
                         <a class="nav-logo-link" href="/index.html">
-                            <i class="fas fa-spa" aria-hidden="true"></i>
+                            <svg class="logo-icon logo-icon--nav" viewBox="177.29999999999998 108.744 212.76 165.48000000000002" aria-hidden="true" focusable="false"><g>
+        <g transform="matrix(1.04633,0,0,0.794532,-11.3881,45.1201)">
+            <path fill="currentColor" d="M282.438,81.559C282.438,81.559 225.044,171.426 280.927,228.065C280.927,228.065 337.566,182.622 282.438,81.559Z"/>
+        </g>
+        <g transform="matrix(0.999418,-0.0341194,0.0341194,0.999418,-31.1242,18.288)">
+            <path fill="currentColor" d="M318.799,228.326C318.799,228.326 318.866,205.265 338.131,196.234C362.877,184.635 365.197,163.755 363.264,118.904C363.264,118.904 425.901,223.687 318.799,228.326Z"/>
+        </g>
+        <g transform="matrix(-0.999901,0.0140524,0.0140524,0.999901,586.286,2.82047)">
+            <path fill="currentColor" d="M318.799,228.326C318.799,228.326 318.866,205.265 338.131,196.234C362.877,184.635 365.197,163.755 363.264,118.904C363.264,118.904 425.901,223.687 318.799,228.326Z"/>
+        </g>
+        <g transform="matrix(0.846955,0.531665,-0.531665,0.846955,189.347,-193.822)">
+            <path fill="currentColor" d="M316.659,351.377C316.659,351.377 305.589,329.273 326.147,310.645C358.295,281.514 359.012,278.82 370.938,220.202C370.938,220.202 400.035,292.393 339.074,324.002C323.445,332.107 318.902,340.509 316.659,351.377Z"/>
+        </g>
+        <g transform="matrix(-0.846955,0.531665,0.531665,0.846955,376.656,-193.822)">
+            <path fill="currentColor" d="M316.659,351.377C316.659,351.377 305.589,329.273 326.147,310.645C358.295,281.514 359.012,278.82 370.938,220.202C370.938,220.202 400.035,292.393 339.074,324.002C323.445,332.107 318.902,340.509 316.659,351.377Z"/>
+        </g>
+        <g transform="matrix(0.905554,-0.42423,0.42423,0.905554,-148.805,179.58)">
+            <path fill="currentColor" d="M419.328,207.834C419.328,207.834 420.488,191.594 431.701,183.861C442.914,176.128 442.527,160.276 441.367,152.543C441.367,152.543 464.567,185.795 419.328,207.834Z"/>
+        </g>
+        <g transform="matrix(-0.889553,-0.456833,-0.456833,0.889553,710.216,196.577)">
+            <path fill="currentColor" d="M419.328,207.834C419.328,207.834 420.488,191.594 431.701,183.861C442.914,176.128 442.527,160.276 441.367,152.543C441.367,152.543 464.567,185.795 419.328,207.834Z"/>
+        </g>
+        <g transform="matrix(0.480229,0,0,0.480229,147.096,98.8932)">
+            <circle fill="currentColor" r="12.274" cy="284.679" cx="283.001"/>
+        </g>
+    </g></svg>
                             <span>Olga's mobile Wellness Behandlungen</span>
                         </a>
                     </div>
@@ -103,11 +113,10 @@
                         <a href="#home" class="nav-link">Home</a>
                         <div class="nav-item has-dropdown">
                             <a href="#services"
-                                class="nav-link nav-dropdown-toggle">Services <i
-                                    class="fas fa-chevron-down nav-dropdown-icon"
-                                    aria-hidden="true"></i></a>
+                                class="nav-link nav-dropdown-toggle">Services <svg class="nav-dropdown-icon" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="m1 1 5 5 5-5" /></svg></a>
                             <div class="dropdown-menu" role="menu"
                                 aria-label="Services Kategorien">
+                                <a href="#services-gesichtsbehandlung" class="dropdown-link" role="menuitem">Gesichtsbehandlungen</a>
                                 <a href="#services-massagen"
                                     class="dropdown-link"
                                     role="menuitem">Massagen</a>
@@ -123,7 +132,7 @@
                         <a href="/about.html"
                             class="nav-link nav-link--about">Über mich</a>
                         <a href="tel:+491772047575" class="nav-cta">
-                            <i class="fas fa-phone"></i> Termin buchen
+                            <i class="fas fa-phone" aria-hidden="true"></i> Termin buchen
                         </a>
                     </div>
                     <div class="nav-overlay" aria-hidden="true"></div>
@@ -138,30 +147,95 @@
 
         <!-- Hero Section -->
         <section id="home" class="hero">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title">Wellness & Entspannung</h1>
+            <svg class="hero-lotus-watermark" viewBox="177.29999999999998 108.744 212.76 165.48000000000002" aria-hidden="true" focusable="false"><g>
+        <g transform="matrix(1.04633,0,0,0.794532,-11.3881,45.1201)">
+            <path fill="currentColor" d="M282.438,81.559C282.438,81.559 225.044,171.426 280.927,228.065C280.927,228.065 337.566,182.622 282.438,81.559Z"/>
+        </g>
+        <g transform="matrix(0.999418,-0.0341194,0.0341194,0.999418,-31.1242,18.288)">
+            <path fill="currentColor" d="M318.799,228.326C318.799,228.326 318.866,205.265 338.131,196.234C362.877,184.635 365.197,163.755 363.264,118.904C363.264,118.904 425.901,223.687 318.799,228.326Z"/>
+        </g>
+        <g transform="matrix(-0.999901,0.0140524,0.0140524,0.999901,586.286,2.82047)">
+            <path fill="currentColor" d="M318.799,228.326C318.799,228.326 318.866,205.265 338.131,196.234C362.877,184.635 365.197,163.755 363.264,118.904C363.264,118.904 425.901,223.687 318.799,228.326Z"/>
+        </g>
+        <g transform="matrix(0.846955,0.531665,-0.531665,0.846955,189.347,-193.822)">
+            <path fill="currentColor" d="M316.659,351.377C316.659,351.377 305.589,329.273 326.147,310.645C358.295,281.514 359.012,278.82 370.938,220.202C370.938,220.202 400.035,292.393 339.074,324.002C323.445,332.107 318.902,340.509 316.659,351.377Z"/>
+        </g>
+        <g transform="matrix(-0.846955,0.531665,0.531665,0.846955,376.656,-193.822)">
+            <path fill="currentColor" d="M316.659,351.377C316.659,351.377 305.589,329.273 326.147,310.645C358.295,281.514 359.012,278.82 370.938,220.202C370.938,220.202 400.035,292.393 339.074,324.002C323.445,332.107 318.902,340.509 316.659,351.377Z"/>
+        </g>
+        <g transform="matrix(0.905554,-0.42423,0.42423,0.905554,-148.805,179.58)">
+            <path fill="currentColor" d="M419.328,207.834C419.328,207.834 420.488,191.594 431.701,183.861C442.914,176.128 442.527,160.276 441.367,152.543C441.367,152.543 464.567,185.795 419.328,207.834Z"/>
+        </g>
+        <g transform="matrix(-0.889553,-0.456833,-0.456833,0.889553,710.216,196.577)">
+            <path fill="currentColor" d="M419.328,207.834C419.328,207.834 420.488,191.594 431.701,183.861C442.914,176.128 442.527,160.276 441.367,152.543C441.367,152.543 464.567,185.795 419.328,207.834Z"/>
+        </g>
+        <g transform="matrix(0.480229,0,0,0.480229,147.096,98.8932)">
+            <circle fill="currentColor" r="12.274" cy="284.679" cx="283.001"/>
+        </g>
+    </g></svg>
+            <div class="hero-layout">
+                <!-- Left: Text -->
+                <div class="hero-content">
+                    <h1 class="hero-title">Wellness <em>&amp;</em><br>Entspannung</h1>
+                    <div class="hero-divider">
+                        <span class="hero-divider-line"></span>
+                        <span class="hero-divider-icon">✿</span>
+                        <span class="hero-divider-line"></span>
+                    </div>
                     <p class="hero-subtitle">Professionelle
                         Wellness-Dienstleistungen für Körper und Geist</p>
                     <p class="hero-description">
                         Entdecken Sie mein umfassendes Angebot an Massagen,
-                        Fußpflege und Maniküre.
-                        Alle Behandlungen werden von mir persönlich und mit
-                        höchster Sorgfalt durchgeführt.
+                        Fußpflege und Maniküre. Alle Behandlungen werden von mir
+                        persönlich und mit höchster Sorgfalt durchgeführt.
                     </p>
                     <div class="hero-buttons">
-                        <a href="#services" class="btn btn-primary">Services
-                            entdecken</a>
+                        <a href="#services" class="btn btn-outline">
+                            <i class="fas fa-spa" aria-hidden="true"></i> Services entdecken
+                        </a>
                         <a href="/#contact" class="btn btn-outline">
-                            <i class="fas fa-envelope"></i> Kontakt
+                            <i class="fas fa-envelope" aria-hidden="true"></i> Kontakt
                         </a>
                     </div>
                 </div>
-                <div class="hero-image">
-                    <div class="hero-card">
-                        <i class="fas fa-spa"></i>
-                        <h3>Entspannung pur</h3>
-                        <p>Ganzheitliche Wellness-Erfahrung</p>
+
+                <!-- Right: Image -->
+                <div class="hero-image-container">
+                    <div class="hero-image-wrapper">
+                        <div class="slideshow-container">
+                            <div class="slide active">
+                                <div class="slide-zoom">
+                                    <img src="/assets/images/salon/liege6.jpeg"
+                                         alt="Professionelle Wellness-Behandlung"
+                                         width="1204" height="1600" loading="eager"
+                                         decoding="async" fetchpriority="high">
+                                </div>
+                            </div>
+                            <div class="slide">
+                                <div class="slide-zoom">
+                                    <img src="/assets/images/salon/stuhl.jpeg"
+                                         alt="Professioneller Behandlungsstuhl"
+                                         width="1204" height="1600" loading="eager"
+                                         decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="slide">
+                                <div class="slide-zoom">
+                                    <img src="/assets/images/salon/sitze3.jpeg"
+                                         alt="Gemütliche Sitzecke"
+                                         width="1204" height="1600" loading="eager"
+                                         decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="slide">
+                                <div class="slide-zoom">
+                                    <img src="/assets/images/salon/tisch.jpeg"
+                                         alt="Behandlungstisch"
+                                         width="1204" height="1600" loading="eager"
+                                         decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -174,19 +248,17 @@
                     <h2 class="section-title">Meine Wellness-Services</h2>
                     <p class="section-subtitle">Wählen Sie aus meinem
                         vielfältigen Angebot</p>
+                    
                     <div class="services-category-nav"
                         aria-label="Servicenavigation">
-                        <a href="#services-massagen" class="category-chip"><i
-                                class="fas fa-hand-holding-heart"
-                                aria-hidden="true"></i> Massagen</a>
-                        <a href="#services-fusspflege"
-                            class="category-chip category-chip--fusspflege"><i
-                                class="fas fa-shoe-prints"
-                                aria-hidden="true"></i> Fußpflege</a>
+                        <a href="#services-gesichtsbehandlung"
+                            class="category-chip category-chip--gesichtsbehandlung"><i class="fas fa-spa" aria-hidden="true"></i> Gesichtsbehandlungen</a>
+                        <a href="#services-massagen"
+                            class="category-chip"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Massagen</a>
                         <a href="#services-manikuere"
-                            class="category-chip category-chip--manikuere"><i
-                                class="fas fa-hand-sparkles"
-                                aria-hidden="true"></i> Maniküre</a>
+                            class="category-chip category-chip--manikuere"><i class="fas fa-hand-sparkles" aria-hidden="true"></i> Maniküre</a>
+                        <a href="#services-fusspflege"
+                            class="category-chip category-chip--fusspflege"><i class="fas fa-shoe-prints" aria-hidden="true"></i> Fußpflege</a>
                     </div>
                 </div>
 
@@ -196,76 +268,68 @@
             </div>
         </section>
 
-        <section class="review-cta" aria-label="Kundenerfahrungen">
-            <div class="container">
-                <div class="cta-card animate-on-scroll">
-                    <i class="fas fa-star"></i>
-                    <h2 class="section-title">Ihre Erfahrung ist uns sehr wichtig</h2>
-                    <p>
-                        Haben Sie eine Behandlung bei Olga’s mobile Wellness
-                        Behandlungen in Anspruch genommen? Wir würden uns sehr
-                        über Ihr Feedback freuen. Mit Ihrer Bewertung
-                        unterstützen
-                        Sie andere Kundinnen und Kunden bei ihrer Entscheidung.
-                    </p>
-                    <a
-                        href="https://www.google.com/search?q=olgas+mobile+wellnessbehandlungen#vhid=/g/11ysh468_r&vssid=lcl&lrd=0x4797965353868721:0x83a0e7427bad38b7,3"
-                        target="_blank" rel="noopener noreferrer"
-                        class="btn btn-primary">
-                        Bewertung abgeben
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
+        <!-- Contact Section: Persönliche Kanäle oben, 2 harmonische Aktions-Karten unten -->
         <section id="contact" class="contact">
             <div class="container">
-                <div class="contact-content">
-                    <div class="contact-info">
-                        <h2>Kontakt & Terminbuchung</h2>
-                        <p>Entdecken Sie mein umfassendes Angebot an Massagen,
-                            Fußpflege und Maniküre.
-                            Alle Behandlungen werden von mir persönlich
-                            durchgeführt.
-                            Rufen Sie mich gerne an, um den passenden Service zu
-                            wählen und Ihren Termin zu vereinbaren.</p>
+                <div class="contact-header">
+                    <span class="contact-eyebrow">✿ Entspannung im Salon &amp; zu Hause</span>
+                    <h2>Kontakt &amp; Terminbuchung</h2>
+                    <p>Entdecken Sie mein umfassendes Angebot an Massagen, Fußpflege und Maniküre. Alle Behandlungen werden von mir persönlich durchgeführt. Rufen Sie mich gerne an, um den passenden Service zu wählen und Ihren Termin zu vereinbaren.</p>
+                </div>
 
-                        <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <div>
-                                <h4>Telefon</h4>
-                                <a href="tel:+491772047575">+49 177 2047575</a>
-                            </div>
-                        </div>
-
-                        <div class="contact-item">
-                            <i class="fas fa-clock"></i>
-                            <div>
-                                <h4>Öffnungszeiten</h4>
-                                <p>Mo-Fr: 08:00-21:00<br>Sa-So: 09:00-20:00</p>
-                            </div>
-                        </div>
-
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h4>Einsatzgebiet</h4>
-                                <p>Ich komme mobil zu Ihnen.
-                                    <br>Terminvereinbarung
-                                    mit Wunschadresse genügt.</p>
-                            </div>
-                        </div>
+                <!-- Die 2 persönlichen Behandlungs-Wege -->
+                <div class="contact-channels">
+                    <div class="contact-channel">
+                        <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                        <h4>Termin vereinbaren</h4>
+                        <p>Rufen Sie mich gerne an für Ihren persönlichen Wellness-Termin</p>
+                        <a href="tel:+491772047575" class="contact-phone-link"><i class="fas fa-phone" aria-hidden="true"></i> <span>+49 177 2047575</span></a>
                     </div>
 
-                    <div class="contact-cta">
-                        <div class="cta-card">
-                            <i class="fas fa-calendar-check"></i>
-                            <h3>Termin vereinbaren</h3>
-                            <p>Rufen Sie mich an für Ihren persönlichen
-                                Wellness-Termin</p>
-                            <a href="tel:+491772047575" class="btn btn-primary">
-                                <i class="fas fa-phone"></i> +49 177 2047575
+                    <div class="contact-channel">
+                        <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                        <h4>Mobiler Service</h4>
+                        <p>Ich komme auch gerne zu Ihnen nach Hause für Fußpflege und Gesichtsbehandlungen. Terminvereinbarung mit Wunschadresse genügt.</p>
+                        <span class="contact-channel-highlight">Stuttgart &amp; Umgebung</span>
+                    </div>
+                </div>
+
+                <!-- Die 2 Aktions-Karten nebeneinander: Salon & Anfahrt (Links) vs. Feedback (Rechts) -->
+                <div class="contact-actions-grid">
+                    <!-- Karte 1: Salon Stammheim & Google Maps Anfahrt -->
+                    <div class="contact-action-card map-container" id="google-map-container">
+                        <div class="map-placeholder" id="map-placeholder">
+                            <div class="map-card-content">
+                                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                                <h3>Salon Stammheim</h3>
+                                <p class="card-address-text">
+                                    Kornwestheimerstraße 4<br>
+                                    70439 Stuttgart-Stammheim<br>
+                                    <span class="card-address-sub">im Haarsalon Nadechda Korn</span>
+                                </p>
+                                <div class="card-btn-unit">
+                                    <p class="map-legal-notice">
+                                        Klick lädt Google Maps. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+                                    </p>
+                                    <button class="btn btn-primary card-action-btn" onclick="window.loadGoogleMap()">
+                                        <span class="card-action-btn__content"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> Karte anzeigen</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="google-iframe-wrapper"></div>
+                    </div>
+
+                    <!-- Karte 2: Kundenerfahrungen / Bewertung -->
+                    <div class="contact-action-card animate-on-scroll">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <h3>Ihre Erfahrung ist mir sehr wichtig</h3>
+                        <p class="card-review-text">
+                            Haben Sie eine meiner Wellness-Behandlungen genossen? Ich freue mich sehr über Ihr Feedback. Mit Ihrer Bewertung unterstützen Sie andere bei ihrer Entscheidung.
+                        </p>
+                        <div class="card-btn-unit">
+                            <a href="https://g.page/r/CfzpxewckHSHEBM/review" target="_blank" rel="noopener noreferrer" class="btn btn-primary card-action-btn">
+                                <span class="card-action-btn__content">Bewertung abgeben</span>
                             </a>
                         </div>
                     </div>
@@ -278,29 +342,55 @@
             <div class="container">
                 <div class="footer-content">
                     <div class="footer-section">
-                        <h3><a href="/index.html"><i class="fas fa-spa"></i>
+                        <h3><a href="/index.html"
+                                class="footer-logo-link"><svg class="logo-icon logo-icon--footer" viewBox="177.29999999999998 108.744 212.76 165.48000000000002" aria-hidden="true" focusable="false"><g>
+        <g transform="matrix(1.04633,0,0,0.794532,-11.3881,45.1201)">
+            <path fill="currentColor" d="M282.438,81.559C282.438,81.559 225.044,171.426 280.927,228.065C280.927,228.065 337.566,182.622 282.438,81.559Z"/>
+        </g>
+        <g transform="matrix(0.999418,-0.0341194,0.0341194,0.999418,-31.1242,18.288)">
+            <path fill="currentColor" d="M318.799,228.326C318.799,228.326 318.866,205.265 338.131,196.234C362.877,184.635 365.197,163.755 363.264,118.904C363.264,118.904 425.901,223.687 318.799,228.326Z"/>
+        </g>
+        <g transform="matrix(-0.999901,0.0140524,0.0140524,0.999901,586.286,2.82047)">
+            <path fill="currentColor" d="M318.799,228.326C318.799,228.326 318.866,205.265 338.131,196.234C362.877,184.635 365.197,163.755 363.264,118.904C363.264,118.904 425.901,223.687 318.799,228.326Z"/>
+        </g>
+        <g transform="matrix(0.846955,0.531665,-0.531665,0.846955,189.347,-193.822)">
+            <path fill="currentColor" d="M316.659,351.377C316.659,351.377 305.589,329.273 326.147,310.645C358.295,281.514 359.012,278.82 370.938,220.202C370.938,220.202 400.035,292.393 339.074,324.002C323.445,332.107 318.902,340.509 316.659,351.377Z"/>
+        </g>
+        <g transform="matrix(-0.846955,0.531665,0.531665,0.846955,376.656,-193.822)">
+            <path fill="currentColor" d="M316.659,351.377C316.659,351.377 305.589,329.273 326.147,310.645C358.295,281.514 359.012,278.82 370.938,220.202C370.938,220.202 400.035,292.393 339.074,324.002C323.445,332.107 318.902,340.509 316.659,351.377Z"/>
+        </g>
+        <g transform="matrix(0.905554,-0.42423,0.42423,0.905554,-148.805,179.58)">
+            <path fill="currentColor" d="M419.328,207.834C419.328,207.834 420.488,191.594 431.701,183.861C442.914,176.128 442.527,160.276 441.367,152.543C441.367,152.543 464.567,185.795 419.328,207.834Z"/>
+        </g>
+        <g transform="matrix(-0.889553,-0.456833,-0.456833,0.889553,710.216,196.577)">
+            <path fill="currentColor" d="M419.328,207.834C419.328,207.834 420.488,191.594 431.701,183.861C442.914,176.128 442.527,160.276 441.367,152.543C441.367,152.543 464.567,185.795 419.328,207.834Z"/>
+        </g>
+        <g transform="matrix(0.480229,0,0,0.480229,147.096,98.8932)">
+            <circle fill="currentColor" r="12.274" cy="284.679" cx="283.001"/>
+        </g>
+    </g></svg>
                                 Olga's mobile Wellness
                                 Behandlungen</a></h3>
                         <p>Ihr Ort für Entspannung und Wohlbefinden</p>
                     </div>
                     <div class="footer-section contact">
                         <h4>Kontakt</h4>
-                        <p><i class="fas fa-phone"></i> <a
-                                href="tel:+491772047575">+49 177 2047575</a></p>
-                        <p><i class="fas fa-envelope"></i> <a
-                                href="mailto:olgapfann@gmail.com">olgapfann@gmail.com</a></p>
+                        <p><a href="tel:+491772047575" class="footer-contact-link"><i class="fas fa-phone" aria-hidden="true"></i> <span>+49 177 2047575</span></a></p>
+                        <p><a href="mailto:olgapfann@gmail.com" class="footer-contact-link"><i class="fas fa-envelope" aria-hidden="true"></i> <span>olgapfann@gmail.com</span></a></p>
                     </div>
                     <div class="footer-section">
                         <h4>Services</h4>
                         <ul>
-                            <li><a href="#services-massagen">Massagen</a></li>
+                            <li><a
+                                    href="#services-massagen">Massagen</a></li>
                             <li><a
                                     href="#services-fusspflege">Fußpflege</a></li>
-                            <li><a href="#services-manikuere">Maniküre</a></li>
+                            <li><a
+                                    href="#services-manikuere">Maniküre</a></li>
                         </ul>
                     </div>
                     <div class="footer-section">
-                        <h4>Über mich</h4>
+                        <h4>Inhaberin & Behandlung</h4>
                         <ul>
                             <li><a href="/about.html">Über mich</a></li>
                         </ul>
@@ -313,11 +403,23 @@
                     </div>
                 </div>
                 <div class="footer-bottom">
-                    <p></p>
+                    <p>&copy; 2026 Olga's mobile Wellness Behandlungen. Alle Rechte vorbehalten.</p>
                 </div>
             </div>
         </footer>
 
-        <script src="/script.js" defer></script>
+        <script src="/script.js?v=20261105-11" defer></script>
     </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+

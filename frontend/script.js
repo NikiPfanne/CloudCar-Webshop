@@ -22,7 +22,16 @@ const SERVICE_IMAGE_DATA = {
     'klassische-manikuere-handpflege': { src: '/assets/images/klassische-manikure.jpg' },
     'manikuere-mit-gel': { src: '/assets/images/manikure-mit-gel.png' },
     'sportmassage-regeneration': { src: '/assets/images/sportmassage-1.jpg' },
-    'aromamassage-aetherische-oele': { src: '/assets/images/aromaoel-massage-1.jpg' }
+    'aromamassage-aetherische-oele': { src: '/assets/images/aromaoel-massage-1.jpg' },
+    'impulsmassage-bioenergie-tcm': { src: '/assets/images/BEM-massage.jpeg' },
+    'vakuum-anticellulite-massage': { src: '/assets/images/anti-cellulite-massage.jpg' },
+    'thermo-waermemassage': { src: '/assets/images/thermo-waerme-massage.jpg' },
+    'entspannende-gesichtsmassage': { src: '/assets/images/entspannende-gesichtsmassage.jpg' },
+    'entspannende-Gesichtsbehandlung': { src: '/assets/images/entspannende-gesichtsmassage.jpg' },
+    'wellness-kombinationsmassage': { src: '/assets/images/wellness-kombinationsmassage-hot-stone.jpg' },
+    'nackenmassage': { src: '/assets/images/wellness-kombinationsmassage.jpg' },
+    'schroepfmassage': { src: '/assets/images/wellness-kombinationsmassage-schroepfen.jpg' },
+    'innovative-anti-aging-gesichtsbehandlung': { src: '/assets/images/kaltplasmabehandlung.jpeg' },
 };
 
 const DEFAULT_LANDSCAPE_DIMENSIONS = { width: 400, height: 266 };
@@ -44,6 +53,9 @@ function initializeApp() {
 
         // Initialize smooth scrolling
         initializeSmoothScrolling();
+
+        // Initialize hero slideshow
+        initializeHeroSlideshow();
 
         scheduleServicesLoad();
 
@@ -118,10 +130,13 @@ function displayServices(services) {
             <section class="service-category-block" id="${anchorId}">
                 <div class="service-category-header">
                     <div class="service-category-title">
-                        <h3>${categoryName}</h3>
+                        <h3>
+                            <span class="service-category-name">${getCategoryDisplayName(categoryName)}</span>
+                            <span class="service-category-count service-category-count--inline">${categoryServices.length} ${categoryServices.length === 1 ? 'Angebot' : 'Angebote'}</span>
+                        </h3>
                         <p>${getCategoryIntro(categoryName)}</p>
                     </div>
-                    <span class="service-category-count">${categoryServices.length} ${categoryServices.length === 1 ? 'Angebot' : 'Angebote'}</span>
+                    <span class="service-category-count service-category-count--aside">${categoryServices.length} ${categoryServices.length === 1 ? 'Angebot' : 'Angebote'}</span>
                 </div>
                 <div class="service-category-grid">
                     ${cardsMarkup}
@@ -137,6 +152,18 @@ function displayServices(services) {
     updateServicesCategoryNavLinks(categoryAnchors);
 }
 
+function getServiceCategoryItemName(categoryName) {
+    const normalized = (categoryName || '').toLowerCase();
+    if (normalized.includes('gesicht')) return 'Gesichtsbehandlung';
+    if (normalized.includes('massage')) return 'Massage';
+    return categoryName;
+}
+
+function getCategoryDisplayName(categoryName) {
+    const normalized = (categoryName || '').toLowerCase();
+    return normalized.includes('gesicht') ? 'Gesichtsbehandlungen' : categoryName;
+}
+
 function getServiceCategoryBadgeClassName(categoryName) {
     const normalized = (categoryName || '').toLowerCase();
 
@@ -146,6 +173,10 @@ function getServiceCategoryBadgeClassName(categoryName) {
 
     if (normalized.includes('manik')) {
         return 'service-category service-category--manikuere';
+    }
+
+    if (normalized.includes('gesicht')) {
+        return 'service-category service-category--gesichtsbehandlung';
     }
 
     return 'service-category service-category--massagen';
@@ -167,17 +198,23 @@ function createServiceCard(service) {
                 <img src="${imageUrl}" alt="${service.name}" loading="lazy" decoding="async" fetchpriority="low" draggable="false" width="${imageDimensions.width}" height="${imageDimensions.height}">
             </div>` : ''}
             <div class="service-header">
-                <span class="${categoryBadgeClass}">${service.category_name || ''}</span>
+                <span class="${categoryBadgeClass}">${getServiceCategoryItemName(service.category_name || '')}</span>
                 <span class="service-price">${formatServiceCardPrimaryPrice(service)}</span>
             </div>
             <h3 class="service-title">${service.name}</h3>
             <div class="service-duration">
-                <i class="fas fa-clock"></i> ${durationText}
+                <svg class="service-card-icon service-card-icon--clock" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                    <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg> ${durationText}
             </div>
             <p class="service-description">${shortDescription}</p>
             <div class="service-footer">
                 <span class="service-cta">
-                    Mehr erfahren <i class="fas fa-arrow-right"></i>
+                    Mehr erfahren
+                    <svg class="service-card-icon service-card-icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
                 </span>
             </div>
         </div>
@@ -197,48 +234,15 @@ function addServiceCardListeners(cards) {
             return;
         }
 
-        // Clear any selection before navigating to avoid accidental copy/select on click/tap
-        card.addEventListener('pointerdown', function () {
-            try {
-                const sel = window.getSelection && window.getSelection();
-                if (sel && typeof sel.removeAllRanges === 'function') {
-                    sel.removeAllRanges();
-                }
-            } catch (err) {
-                // ignore
-            }
-        });
-
-        // Prevent copy events originating from a quick tap on this card
-        card.addEventListener('copy', function (e) {
-            if (!document.body.classList.contains('allow-selection')) {
-                e.preventDefault();
-                e.stopImmediatePropagation();
-                return false;
-            }
-        }, true);
-
-        // Ensure selection cleared on pointerup as well
-        card.addEventListener('pointerup', function () {
-            try {
-                const sel = window.getSelection && window.getSelection();
-                if (sel && typeof sel.removeAllRanges === 'function') {
-                    sel.removeAllRanges();
-                }
-            } catch (err) {
-                // ignore
-            }
-        });
-
         card.addEventListener('click', function (e) {
             if (e.target && e.target.closest && e.target.closest('a')) {
                 return;
             }
-            // ensure no selection exists (some browsers may select on tap)
+            // If user selected text, don't navigate.
             try {
                 const sel = window.getSelection && window.getSelection();
-                if (sel && typeof sel.removeAllRanges === 'function') {
-                    sel.removeAllRanges();
+                if (sel && !sel.isCollapsed) {
+                    return;
                 }
             } catch (err) {
                 // ignore
@@ -248,15 +252,6 @@ function addServiceCardListeners(cards) {
             if (seoUrl) {
                 window.location.href = `/service/${seoUrl}`;
             }
-        });
-
-        // Add hover effect
-        card.addEventListener('mouseenter', function () {
-            this.style.transform = 'translateY(-10px)';
-        });
-
-        card.addEventListener('mouseleave', function () {
-            this.style.transform = 'translateY(0)';
         });
 
         card.dataset.listenersAttached = 'true';
@@ -270,6 +265,7 @@ function initializeNavigation() {
     const dropdownToggle = document.querySelector('.nav-dropdown-toggle');
     const dropdownItem = dropdownToggle ? dropdownToggle.closest('.nav-item.has-dropdown') : null;
     const dropdownLinks = document.querySelectorAll('.dropdown-link');
+    let dropdownLockTimer = null;
 
     if (dropdownToggle) {
         dropdownToggle.setAttribute('aria-expanded', 'false');
@@ -277,13 +273,34 @@ function initializeNavigation() {
 
     if (dropdownToggle && dropdownItem) {
         dropdownToggle.addEventListener('click', function (event) {
+            // Mobile toggle logic is handled in mobile.js
+            // We only keep this listener if we need desktop specific click behavior (usually hover on desktop)
+            // For now, we ensure this doesn't interfere with mobile
             if (window.innerWidth <= 992) {
-                event.preventDefault();
-                dropdownItem.classList.toggle('open');
-                dropdownToggle.setAttribute('aria-expanded', dropdownItem.classList.contains('open') ? 'true' : 'false');
+                // Do nothing here, let mobile.js handle it
+                return;
             }
         });
     }
+
+
+    const closeDropdown = () => {
+        if (dropdownItem) {
+            dropdownItem.classList.remove('open');
+            dropdownItem.classList.add('is-locked');
+        }
+        if (dropdownToggle) {
+            dropdownToggle.setAttribute('aria-expanded', 'false');
+        }
+        if (dropdownLockTimer) {
+            clearTimeout(dropdownLockTimer);
+        }
+        dropdownLockTimer = setTimeout(() => {
+            if (dropdownItem) {
+                dropdownItem.classList.remove('is-locked');
+            }
+        }, 500);
+    };
 
     dropdownLinks.forEach(link => {
         link.addEventListener('click', () => {
@@ -293,18 +310,20 @@ function initializeNavigation() {
             if (navToggle) {
                 navToggle.classList.remove('active');
             }
-            if (dropdownItem) {
-                dropdownItem.classList.remove('open');
-            }
-            if (dropdownToggle) {
-                dropdownToggle.setAttribute('aria-expanded', 'false');
-            }
+            closeDropdown();
         });
     });
+
+    if (dropdownItem) {
+        dropdownItem.addEventListener('mouseleave', () => {
+            dropdownItem.classList.remove('is-locked');
+        });
+    }
 
     window.addEventListener('resize', () => {
         if (dropdownItem && window.innerWidth > 992) {
             dropdownItem.classList.remove('open');
+            dropdownItem.classList.remove('is-locked');
         }
         if (dropdownToggle && window.innerWidth > 992) {
             dropdownToggle.setAttribute('aria-expanded', 'false');
@@ -318,9 +337,15 @@ function initializeSmoothScrolling() {
 
     anchorLinks.forEach(link => {
         link.addEventListener('click', function (e) {
+            // Ignore dropdown toggle clicks on mobile (handled by initializeNavigation)
+            if (this.classList.contains('nav-dropdown-toggle') && window.innerWidth <= 992) {
+                return;
+            }
+
             e.preventDefault();
 
             const targetId = this.getAttribute('href').substring(1);
+
             const targetElement = document.getElementById(targetId);
 
             if (targetElement) {
@@ -429,15 +454,16 @@ function showError(message) {
     }
 }
 
-// Add scroll effect to header
+// Sanfter Farbübergang des Headers beim Scrollen
 window.addEventListener('scroll', function () {
     const header = document.querySelector('.header');
-    if (window.scrollY > 100) {
-        header.style.background = 'rgba(255, 255, 255, 0.98)';
-        header.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.15)';
+    if (!header) return;
+    if (window.scrollY > 80) {
+        header.style.setProperty('--header-background', '#fffafd');
+        header.style.boxShadow = '0 2px 20px rgba(78, 25, 36, 0.09)';
     } else {
-        header.style.background = 'rgba(255, 255, 255, 0.95)';
-        header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+        header.style.removeProperty('--header-background');
+        header.style.boxShadow = '';
     }
 });
 
@@ -451,7 +477,6 @@ function getServiceCardAnimationObserver() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
                 serviceCardAnimationObserver.unobserve(entry.target);
             }
         });
@@ -478,8 +503,6 @@ function addScrollAnimations(cards) {
 
         card.dataset.animationPrepared = 'true';
         card.style.opacity = '0';
-        card.style.transform = 'translateY(30px)';
-        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         observer.observe(card);
     });
 }
@@ -602,7 +625,11 @@ function getCategoryIntro(categoryName) {
         return 'Gepflegte Hände und makellose Nägel mit Stil';
     }
 
-    return `Ausgewählte ${categoryName} für Ihr Wohlbefinden`;
+    if (normalized.includes('gesicht')) {
+        return 'Pflegende und entspannende Gesichtsbehandlungen für Ihr Wohlbefinden';
+    }
+
+    return `Ausgewählte ${getCategoryDisplayName(categoryName)} für Ihr Wohlbefinden`;
 }
 
 function slugify(text) {
@@ -652,3 +679,132 @@ function getServiceImageDimensions(orientation) {
     }
     return DEFAULT_LANDSCAPE_DIMENSIONS;
 }
+
+// Hero Background Slideshow
+function initializeHeroSlideshow() {
+    const slideshowContainer = document.querySelector('.slideshow-container');
+    if (!slideshowContainer) return;
+
+    const slides = Array.from(slideshowContainer.querySelectorAll('.slide'));
+    if (slides.length <= 1) return;
+
+    let currentIndex = 0;
+    let slideshowInterval = null;
+    let transitionTimeout = null;
+    const SLIDE_DURATION = 6500;
+    const FADE_DURATION = 1400;
+
+    // Bild-Vorab-Dekodierung: GPU-Texturen vorbereiten, verhindert Render-Ruckler
+    slides.forEach(slide => {
+        const img = slide.querySelector('img');
+        if (img) {
+            if (img.complete && typeof img.decode === 'function') {
+                img.decode().catch(() => {});
+            } else {
+                img.addEventListener('load', () => {
+                    if (typeof img.decode === 'function') {
+                        img.decode().catch(() => {});
+                    }
+                }, { once: true });
+            }
+        }
+    });
+
+    // Sauberen Anfangszustand sicherstellen
+    slides.forEach((slide, index) => {
+        if (index === 0) {
+            slide.classList.add('active');
+            slide.classList.remove('is-exiting');
+        } else {
+            slide.classList.remove('active', 'is-exiting');
+        }
+    });
+
+    function nextSlide() {
+        if (slides.length <= 1) return;
+
+        const outgoingSlide = slides[currentIndex];
+        currentIndex = (currentIndex + 1) % slides.length;
+        const incomingSlide = slides[currentIndex];
+
+        // Bereits laufende Bereinigungen abbrechen
+        if (transitionTimeout) {
+            clearTimeout(transitionTimeout);
+            transitionTimeout = null;
+        }
+
+        // Synchronisiere DOM-Änderungen exakt mit dem nächsten Browser-Render-Frame
+        requestAnimationFrame(() => {
+            // Andere Slides sofort in Ruhezustand versetzen
+            slides.forEach(slide => {
+                if (slide !== outgoingSlide && slide !== incomingSlide) {
+                    slide.classList.remove('active', 'is-exiting');
+                }
+            });
+
+            // 1. Vorheriger Slide bleibt voll deckend darunter stehen (z-index: 1)
+            outgoingSlide.classList.remove('active');
+            outgoingSlide.classList.add('is-exiting');
+
+            // 2. Neuer Slide fadet darüber ein (z-index: 2, 0 -> 1)
+            incomingSlide.classList.add('active');
+        });
+
+        // 3. Sobald der neue Slide vollständig sichtbar ist, vorherigen Slide sauber deaktivieren
+        transitionTimeout = window.setTimeout(() => {
+            outgoingSlide.classList.remove('is-exiting');
+            transitionTimeout = null;
+        }, FADE_DURATION + 60);
+    }
+
+    function startSlideshow() {
+        if (slideshowInterval) clearInterval(slideshowInterval);
+        slideshowInterval = setInterval(nextSlide, SLIDE_DURATION);
+    }
+
+    function stopSlideshow() {
+        if (slideshowInterval) {
+            clearInterval(slideshowInterval);
+            slideshowInterval = null;
+        }
+        if (transitionTimeout) {
+            clearTimeout(transitionTimeout);
+            transitionTimeout = null;
+        }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopSlideshow();
+        } else {
+            startSlideshow();
+        }
+    });
+
+    startSlideshow();
+}
+window.loadGoogleMap = function () {
+    var container = document.getElementById('google-iframe-wrapper');
+    var placeholder = document.getElementById('map-placeholder');
+    if (!container || !placeholder) return;
+
+    // Embed der exakten Salon-Adresse (ohne API-Key)
+    var googleMapUrl = "https://www.google.com/maps?q=Kornwestheimerstra%C3%9Fe%204%2C%2070439%20Stuttgart&output=embed";
+
+    var iframe = document.createElement('iframe');
+    iframe.src = googleMapUrl;
+    iframe.width = '100%';
+    iframe.height = '100%';
+    iframe.style.minHeight = '220px';
+    iframe.style.border = '0';
+    iframe.allowFullscreen = true;
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+
+    // Container leeren und iframe einfügen
+    container.innerHTML = '';
+    container.appendChild(iframe);
+
+    // Placeholder komplett verstecken
+    placeholder.style.display = 'none';
+};

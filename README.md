@@ -15,7 +15,7 @@ Eine moderne Wellness-Website mit HTML, CSS, JavaScript und Node.js Backend.
 
 ### Massagen
 
-- Japanische Lifting-Gesichtsmassage (€85, 60 Min)
+- Japanische Lifting-Gesichtsbehandlung (€85, 60 Min)
 - Maderothoerapie (€95, 75 Min)
 - Kerzenmassage (€70, 60 Min)
 - Aromamassage (€75, 60 Min)

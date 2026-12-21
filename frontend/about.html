@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
     <head>
         <meta charset="UTF-8" />
@@ -11,15 +11,16 @@
 
         <link href="../assets/css/google-fonts-playfair-display.css"
             rel="stylesheet" />
-        <link rel="preload" href="/assets/css/font-awesome.css" as="style"
-            onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="/assets/css/font-awesome.css"></noscript>
 
-        <link rel="stylesheet" href="/css/base.css" />
-        <link rel="stylesheet" href="/css/service.css" />
-        <link rel="stylesheet" href="/css/responsive.css" />
-        <link rel="stylesheet" href="/css/about.css" />
-        <link rel="icon" href="/assets/images/icon/leaf.svg" type="image/svg+xml">
+        <link rel="preload" href="/assets/images/portrait-1.jpg" as="image" type="image/jpeg" fetchpriority="high">
+        <link rel="preload" href="/assets/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="/assets/css/font-awesome.css">
+
+        <link rel="stylesheet" href="/css/base.css?v=20261106-21" />
+        <link rel="stylesheet" href="/css/service.css?v=20261106-15" />
+        <link rel="stylesheet" href="/css/responsive.css?v=20261106-5" />
+        <link rel="stylesheet" href="/css/about.css?v=20261106-11" />
+        <link rel="icon" href="/assets/images/icon/Logo.svg" type="image/svg+xml">
         <script>
             (function () {
                 function loadAnalytics() {
@@ -45,15 +46,41 @@
                 <div class="nav-container">
                     <div class="nav-logo">
                         <a class="nav-logo-link" href="/index.html">
-                            <i class="fas fa-spa" aria-hidden="true"></i>
+                            <svg class="logo-icon logo-icon--nav" viewBox="177.29999999999998 108.744 212.76 165.48000000000002" aria-hidden="true" focusable="false"><g>
+        <g transform="matrix(1.04633,0,0,0.794532,-11.3881,45.1201)">
+            <path fill="currentColor" d="M282.438,81.559C282.438,81.559 225.044,171.426 280.927,228.065C280.927,228.065 337.566,182.622 282.438,81.559Z"/>
+        </g>
+        <g transform="matrix(0.999418,-0.0341194,0.0341194,0.999418,-31.1242,18.288)">
+            <path fill="currentColor" d="M318.799,228.326C318.799,228.326 318.866,205.265 338.131,196.234C362.877,184.635 365.197,163.755 363.264,118.904C363.264,118.904 425.901,223.687 318.799,228.326Z"/>
+        </g>
+        <g transform="matrix(-0.999901,0.0140524,0.0140524,0.999901,586.286,2.82047)">
+            <path fill="currentColor" d="M318.799,228.326C318.799,228.326 318.866,205.265 338.131,196.234C362.877,184.635 365.197,163.755 363.264,118.904C363.264,118.904 425.901,223.687 318.799,228.326Z"/>
+        </g>
+        <g transform="matrix(0.846955,0.531665,-0.531665,0.846955,189.347,-193.822)">
+            <path fill="currentColor" d="M316.659,351.377C316.659,351.377 305.589,329.273 326.147,310.645C358.295,281.514 359.012,278.82 370.938,220.202C370.938,220.202 400.035,292.393 339.074,324.002C323.445,332.107 318.902,340.509 316.659,351.377Z"/>
+        </g>
+        <g transform="matrix(-0.846955,0.531665,0.531665,0.846955,376.656,-193.822)">
+            <path fill="currentColor" d="M316.659,351.377C316.659,351.377 305.589,329.273 326.147,310.645C358.295,281.514 359.012,278.82 370.938,220.202C370.938,220.202 400.035,292.393 339.074,324.002C323.445,332.107 318.902,340.509 316.659,351.377Z"/>
+        </g>
+        <g transform="matrix(0.905554,-0.42423,0.42423,0.905554,-148.805,179.58)">
+            <path fill="currentColor" d="M419.328,207.834C419.328,207.834 420.488,191.594 431.701,183.861C442.914,176.128 442.527,160.276 441.367,152.543C441.367,152.543 464.567,185.795 419.328,207.834Z"/>
+        </g>
+        <g transform="matrix(-0.889553,-0.456833,-0.456833,0.889553,710.216,196.577)">
+            <path fill="currentColor" d="M419.328,207.834C419.328,207.834 420.488,191.594 431.701,183.861C442.914,176.128 442.527,160.276 441.367,152.543C441.367,152.543 464.567,185.795 419.328,207.834Z"/>
+        </g>
+        <g transform="matrix(0.480229,0,0,0.480229,147.096,98.8932)">
+            <circle fill="currentColor" r="12.274" cy="284.679" cx="283.001"/>
+        </g>
+    </g></svg>
                             <span>Olga's mobile Wellness Behandlungen</span>
                         </a>
                     </div>
                     <div class="nav-menu">
                         <a href="/" class="nav-link">Home</a>
                         <div class="nav-item has-dropdown">
-                            <a href="/#services" class="nav-link nav-dropdown-toggle">Services <i class="fas fa-chevron-down nav-dropdown-icon" aria-hidden="true"></i></a>
+                            <a href="/#services" class="nav-link nav-dropdown-toggle">Services <svg class="nav-dropdown-icon" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="m1 1 5 5 5-5" /></svg></a>
                             <div class="dropdown-menu" role="menu" aria-label="Services Kategorien">
+                                <a href="/#services-gesichtsbehandlung" class="dropdown-link" role="menuitem">Gesichtsbehandlungen</a>
                                 <a href="/#services-massagen" class="dropdown-link" role="menuitem">Massagen</a>
                                 <a href="/#services-fusspflege" class="dropdown-link" role="menuitem">Fußpflege</a>
                                 <a href="/#services-manikuere" class="dropdown-link" role="menuitem">Maniküre</a>
@@ -61,7 +88,7 @@
                         </div>
                         <a href="/#contact" class="nav-link">Kontakt</a>
                         <a href="/about.html" class="nav-link nav-link--active" nav-link--about>Über mich</a>
-                        <a href="tel:+491772047575" class="nav-cta"><i class="fas fa-phone"></i> Termin buchen</a>
+                        <a href="tel:+491772047575" class="nav-cta"><i class="fas fa-phone" aria-hidden="true"></i> Termin buchen</a>
                     </div>
                     <div class="nav-overlay" aria-hidden="true"></div>
                     <div
@@ -74,8 +101,7 @@
             <div class="container">
                 <div class="about-hero-grid">
                     <div class="about-hero-text">
-                        <span class="about-hero-badge"><i
-                                class="fas fa-leaf"></i> Geprüfte
+                        <span class="about-hero-badge"><svg class="about-inline-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M272 96c-78.6 0-145.1 51.5-167.7 122.5c33.6-17 71.5-26.5 111.7-26.5h88c8.8 0 16 7.2 16 16s-7.2 16-16 16H288 216s0 0 0 0c-16.6 0-32.7 1.9-48.2 5.4c-25.9 5.9-50 16.4-71.4 30.7c0 0 0 0 0 0C38.3 298.8 0 364.9 0 440v16c0 13.3 10.7 24 24 24s24-10.7 24-24V440c0-48.7 20.7-92.5 53.8-123.2C121.6 392.3 190.3 448 272 448l1 0c132.1-.7 239-130.9 239-291.4c0-42.6-7.5-83.1-21.1-119.6c-2.6-6.9-12.7-6.6-16.2-.1C455.9 72.1 418.7 96 376 96L272 96z"/></svg> Geprüfte
                             Wellness-Expertin</span>
                         <h1>Olga Pfannenstiel mit Herz bei jeder Behandlung</h1>
                         <p class="lead">
@@ -86,13 +112,38 @@
                             abgestimmt auf Ihre Ziele und Bedürfnisse.
                         </p>
                         <ul class="about-highlight-list">
-                            <li><i class="fas fa-spa"></i> Individuelle
+                            <li><svg class="logo-icon logo-icon--hero about-inline-icon" viewBox="177.29999999999998 108.744 212.76 165.48000000000002" aria-hidden="true" focusable="false"><g>
+        <g transform="matrix(1.04633,0,0,0.794532,-11.3881,45.1201)">
+            <path fill="currentColor" d="M282.438,81.559C282.438,81.559 225.044,171.426 280.927,228.065C280.927,228.065 337.566,182.622 282.438,81.559Z"/>
+        </g>
+        <g transform="matrix(0.999418,-0.0341194,0.0341194,0.999418,-31.1242,18.288)">
+            <path fill="currentColor" d="M318.799,228.326C318.799,228.326 318.866,205.265 338.131,196.234C362.877,184.635 365.197,163.755 363.264,118.904C363.264,118.904 425.901,223.687 318.799,228.326Z"/>
+        </g>
+        <g transform="matrix(-0.999901,0.0140524,0.0140524,0.999901,586.286,2.82047)">
+            <path fill="currentColor" d="M318.799,228.326C318.799,228.326 318.866,205.265 338.131,196.234C362.877,184.635 365.197,163.755 363.264,118.904C363.264,118.904 425.901,223.687 318.799,228.326Z"/>
+        </g>
+        <g transform="matrix(0.846955,0.531665,-0.531665,0.846955,189.347,-193.822)">
+            <path fill="currentColor" d="M316.659,351.377C316.659,351.377 305.589,329.273 326.147,310.645C358.295,281.514 359.012,278.82 370.938,220.202C370.938,220.202 400.035,292.393 339.074,324.002C323.445,332.107 318.902,340.509 316.659,351.377Z"/>
+        </g>
+        <g transform="matrix(-0.846955,0.531665,0.531665,0.846955,376.656,-193.822)">
+            <path fill="currentColor" d="M316.659,351.377C316.659,351.377 305.589,329.273 326.147,310.645C358.295,281.514 359.012,278.82 370.938,220.202C370.938,220.202 400.035,292.393 339.074,324.002C323.445,332.107 318.902,340.509 316.659,351.377Z"/>
+        </g>
+        <g transform="matrix(0.905554,-0.42423,0.42423,0.905554,-148.805,179.58)">
+            <path fill="currentColor" d="M419.328,207.834C419.328,207.834 420.488,191.594 431.701,183.861C442.914,176.128 442.527,160.276 441.367,152.543C441.367,152.543 464.567,185.795 419.328,207.834Z"/>
+        </g>
+        <g transform="matrix(-0.889553,-0.456833,-0.456833,0.889553,710.216,196.577)">
+            <path fill="currentColor" d="M419.328,207.834C419.328,207.834 420.488,191.594 431.701,183.861C442.914,176.128 442.527,160.276 441.367,152.543C441.367,152.543 464.567,185.795 419.328,207.834Z"/>
+        </g>
+        <g transform="matrix(0.480229,0,0,0.480229,147.096,98.8932)">
+            <circle fill="currentColor" r="12.274" cy="284.679" cx="283.001"/>
+        </g>
+    </g></svg> Individuelle
                                 Betreuung mit Fokus auf tiefer Entspannung und
                                 Regeneration.</li>
-                            <li><i class="fas fa-hand-holding-heart"></i> Mobile
-                                Wellness – ich bringe professionelle Anwendungen
+                            <li><svg class="about-inline-icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M148 76.6C148 34.3 182.3 0 224.6 0c20.3 0 39.8 8.1 54.1 22.4l9.3 9.3 9.3-9.3C311.6 8.1 331.1 0 351.4 0C393.7 0 428 34.3 428 76.6c0 20.3-8.1 39.8-22.4 54.1L302.1 234.1c-7.8 7.8-20.5 7.8-28.3 0L170.4 130.7C156.1 116.4 148 96.9 148 76.6zM568.2 336.3c13.1 17.8 9.3 42.8-8.5 55.9L433.1 485.5c-23.4 17.2-51.6 26.5-80.7 26.5H192 32c-17.7 0-32-14.3-32-32V416c0-17.7 14.3-32 32-32H68.8l44.9-36c22.7-18.2 50.9-28 80-28H272h16 64c17.7 0 32 14.3 32 32s-14.3 32-32 32H288 272c-8.8 0-16 7.2-16 16s7.2 16 16 16H392.6l119.7-88.2c17.8-13.1 42.8-9.3 55.9 8.5zM193.6 384l0 0-.9 0c.3 0 .6 0 .9 0z"/></svg> Mobile
+                                Wellness â€“ ich bringe professionelle Anwendungen
                                 zu Ihnen nach Hause.</li>
-                            <li><i class="fas fa-award"></i> Kontinuierliche
+                            <li><svg class="about-inline-icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M173.8 5.5c11-7.3 25.4-7.3 36.4 0L228 17.2c6 3.9 13 5.8 20.1 5.4l21.3-1.3c13.2-.8 25.6 6.4 31.5 18.2l9.6 19.1c3.2 6.4 8.4 11.5 14.7 14.7L344.5 83c11.8 5.9 19 18.3 18.2 31.5l-1.3 21.3c-.4 7.1 1.5 14.2 5.4 20.1l11.8 17.8c7.3 11 7.3 25.4 0 36.4L366.8 228c-3.9 6-5.8 13-5.4 20.1l1.3 21.3c.8 13.2-6.4 25.6-18.2 31.5l-19.1 9.6c-6.4 3.2-11.5 8.4-14.7 14.7L301 344.5c-5.9 11.8-18.3 19-31.5 18.2l-21.3-1.3c-7.1-.4-14.2 1.5-20.1 5.4l-17.8 11.8c-11 7.3-25.4 7.3-36.4 0L156 366.8c-6-3.9-13-5.8-20.1-5.4l-21.3 1.3c-13.2.8-25.6-6.4-31.5-18.2l-9.6-19.1c-3.2-6.4-8.4-11.5-14.7-14.7L39.5 301c-11.8-5.9-19-18.3-18.2-31.5l1.3-21.3c.4-7.1-1.5-14.2-5.4-20.1L5.5 210.2c-7.3-11-7.3-25.4 0-36.4L17.2 156c3.9-6 5.8-13 5.4-20.1l-1.3-21.3c-.8-13.2 6.4-25.6 18.2-31.5l19.1-9.6C65 70.2 70.2 65 73.4 58.6L83 39.5c5.9-11.8 18.3-19 31.5-18.2l21.3 1.3c7.1 .4 14.2-1.5 20.1-5.4L173.8 5.5zM272 192a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM1.3 441.8L44.4 339.3c.2 .1 .3 .2 .4 .4l9.6 19.1c11.7 23.2 36 37.3 62 35.8l21.3-1.3c.2 0 .5 0 .7 .2l17.8 11.8c5.1 3.3 10.5 5.9 16.1 7.7l-37.6 89.3c-2.3 5.5-7.4 9.2-13.3 9.7s-11.6-2.2-14.8-7.2L74.4 455.5l-56.1 8.3c-5.7 .8-11.4-1.5-15-6s-4.3-10.7-2.1-16zm248 60.4L211.7 413c5.6-1.8 11-4.3 16.1-7.7l17.8-11.8c.2-.1 .4-.2 .7-.2l21.3 1.3c26 1.5 50.3-12.6 62-35.8l9.6-19.1c.1-.2 .3-.3 .4-.4l43.2 102.5c2.2 5.3 1.4 11.4-2.1 16s-9.3 6.9-15 6l-56.1-8.3-32.2 49.2c-3.2 5-8.9 7.7-14.8 7.2s-11-4.3-13.3-9.7z"/></svg> Kontinuierliche
                                 Fortbildungen für geprüfte Qualität in Massage,
                                 Fuß- und Handpflege.</li>
                         </ul>
@@ -100,7 +151,9 @@
                     <div class="about-hero-photo">
                         <div class="about-photo-frame">
                             <img src="/assets/images/portrait-1.jpg"
-                                alt="Porträt von Olga Pfannenstiel" />
+                                alt="Porträt von Olga Pfannenstiel"
+                                width="418" height="473" loading="eager"
+                                decoding="async" fetchpriority="high" />
                             <span class="about-photo-glow"
                                 aria-hidden="true"></span>
                         </div>
@@ -130,10 +183,10 @@
                             Maderotherapie oder Japanischem Facelifting.
                         </p>
                         <p class="quote">
-                            „Für mich ist Wellness mehr als eine Auszeit. Es ist
+                            â€žFür mich ist Wellness mehr als eine Auszeit. Es ist
                             bewusste Selbstfürsorge. Ich unterstütze Sie dabei,
                             diese Momente kraftvoll, erholsam und ganz auf Sie
-                            zugeschnitten zu erleben.“
+                            zugeschnitten zu erleben.â€œ
                         </p>
                     </div>
                 </div>
@@ -155,12 +208,8 @@
                     <div class="cert-marquee-track" id="certMarqueeTrack"></div>
                 </div>
                 <div class="cert-controls" aria-label="Zertifikate-Steuerung">
-                    <button id="certBtnPrev" type="button"
-                        aria-label="Vorheriges Zertifikat"><i
-                            class="fas fa-chevron-left"></i></button>
-                    <button id="certBtnNext" type="button"
-                        aria-label="Nächstes Zertifikat"><i
-                            class="fas fa-chevron-right"></i></button>
+                    <button id="certBtnPrev" type="button" aria-label="Vorheriges Zertifikat"><svg class="button-icon cert-chevron" viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="m9 2-6 6 6 6" /></svg></button>
+                    <button id="certBtnNext" type="button" aria-label="Nächstes Zertifikat"><svg class="button-icon cert-chevron" viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="m3 2 6 6-6 6" /></svg></button>
                 </div>
             </div>
         </section>
@@ -169,14 +218,39 @@
             <div class="container">
                 <div class="footer-content">
                     <div class="footer-section">
-                        <h3><a href="/index.html"><i class="fas fa-spa"></i> Olga's mobile Wellness
+                        <h3><a class="footer-logo-link" href="/index.html"><svg class="logo-icon logo-icon--footer" viewBox="177.29999999999998 108.744 212.76 165.48000000000002" aria-hidden="true" focusable="false"><g>
+        <g transform="matrix(1.04633,0,0,0.794532,-11.3881,45.1201)">
+            <path fill="currentColor" d="M282.438,81.559C282.438,81.559 225.044,171.426 280.927,228.065C280.927,228.065 337.566,182.622 282.438,81.559Z"/>
+        </g>
+        <g transform="matrix(0.999418,-0.0341194,0.0341194,0.999418,-31.1242,18.288)">
+            <path fill="currentColor" d="M318.799,228.326C318.799,228.326 318.866,205.265 338.131,196.234C362.877,184.635 365.197,163.755 363.264,118.904C363.264,118.904 425.901,223.687 318.799,228.326Z"/>
+        </g>
+        <g transform="matrix(-0.999901,0.0140524,0.0140524,0.999901,586.286,2.82047)">
+            <path fill="currentColor" d="M318.799,228.326C318.799,228.326 318.866,205.265 338.131,196.234C362.877,184.635 365.197,163.755 363.264,118.904C363.264,118.904 425.901,223.687 318.799,228.326Z"/>
+        </g>
+        <g transform="matrix(0.846955,0.531665,-0.531665,0.846955,189.347,-193.822)">
+            <path fill="currentColor" d="M316.659,351.377C316.659,351.377 305.589,329.273 326.147,310.645C358.295,281.514 359.012,278.82 370.938,220.202C370.938,220.202 400.035,292.393 339.074,324.002C323.445,332.107 318.902,340.509 316.659,351.377Z"/>
+        </g>
+        <g transform="matrix(-0.846955,0.531665,0.531665,0.846955,376.656,-193.822)">
+            <path fill="currentColor" d="M316.659,351.377C316.659,351.377 305.589,329.273 326.147,310.645C358.295,281.514 359.012,278.82 370.938,220.202C370.938,220.202 400.035,292.393 339.074,324.002C323.445,332.107 318.902,340.509 316.659,351.377Z"/>
+        </g>
+        <g transform="matrix(0.905554,-0.42423,0.42423,0.905554,-148.805,179.58)">
+            <path fill="currentColor" d="M419.328,207.834C419.328,207.834 420.488,191.594 431.701,183.861C442.914,176.128 442.527,160.276 441.367,152.543C441.367,152.543 464.567,185.795 419.328,207.834Z"/>
+        </g>
+        <g transform="matrix(-0.889553,-0.456833,-0.456833,0.889553,710.216,196.577)">
+            <path fill="currentColor" d="M419.328,207.834C419.328,207.834 420.488,191.594 431.701,183.861C442.914,176.128 442.527,160.276 441.367,152.543C441.367,152.543 464.567,185.795 419.328,207.834Z"/>
+        </g>
+        <g transform="matrix(0.480229,0,0,0.480229,147.096,98.8932)">
+            <circle fill="currentColor" r="12.274" cy="284.679" cx="283.001"/>
+        </g>
+    </g></svg> Olga's mobile Wellness
                             Behandlungen</a></h3>
                         <p>Ihr Ort für Entspannung und Wohlbefinden</p>
                     </div>
                     <div class="footer-section contact">
                         <h4>Kontakt</h4>
-                        <p><i class="fas fa-phone"></i> <a href="tel:+491772047575">+49 177 2047575</a></p>
-                        <p><i class="fas fa-envelope"></i> <a href="mailto:olgapfann@gmail.com">olgapfann@gmail.com</a></p>
+                        <p><a href="tel:+491772047575" class="footer-contact-link"><i class="fas fa-phone" aria-hidden="true"></i> <span>+49 177 2047575</span></a></p>
+                        <p><a href="mailto:olgapfann@gmail.com" class="footer-contact-link"><i class="fas fa-envelope" aria-hidden="true"></i> <span>olgapfann@gmail.com</span></a></p>
                     </div>
                     <div class="footer-section">
                         <h4>Services</h4>
@@ -188,7 +262,7 @@
                         </ul>
                     </div>
                     <div class="footer-section">
-                        <h4>Über mich</h4>
+                        <h4>Inhaberin & Behandlung</h4>
                         <ul>
                             <li><a href="/about.html">Über mich</a></li>
                         </ul>
@@ -199,13 +273,16 @@
                             <li><a href="/impressum.html">Impressum</a></li>
                         </ul>
                     </div>
-                    </div>
                 </div>
-                <div class="footer-bottom"><p></p></div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Olga's mobile Wellness Behandlungen. Alle Rechte vorbehalten.</p>
+                </div>
             </div>
         </footer>
 
-        <script src="/mobile.js" defer></script>
+        <script src="/mobile.js?v=20261106-2" defer></script>
         <script src="/about.js" defer></script>
     </body>
 </html>
+
+

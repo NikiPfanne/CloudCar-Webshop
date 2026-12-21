@@ -1,4 +1,40 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // Mobile Navigation Script
+
+// Remove pointer-triggered focus when the user scrolls away; preserve keyboard focus.
+const pointerFocusSelector = 'a, button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"]';
+let pointerFocusedControl = false;
+document.addEventListener('pointerdown', (event) => {
+    pointerFocusedControl = Boolean(event.target.closest(pointerFocusSelector));
+}, true);
+document.addEventListener('keydown', () => {
+    pointerFocusedControl = false;
+}, true);
+window.addEventListener('scroll', () => {
+    if (!pointerFocusedControl) return;
+
+    const activeElement = document.activeElement;
+    if (activeElement instanceof HTMLElement && activeElement.matches(pointerFocusSelector)) {
+        activeElement.blur();
+    }
+    pointerFocusedControl = false;
+}, { passive: true });
+
 
 let globalAnimationObserver;
 
@@ -12,6 +48,36 @@ document.addEventListener('DOMContentLoaded', function () {
     const navOverlay = document.querySelector('.nav-overlay');
     const crossPageLinks = document.querySelectorAll('a[href^="/#"]');
     const body = document.body;
+
+    /* ── Fixed-header offset ── */
+    /* The header uses position:fixed, so it's out of flow.
+       Set body padding-top to the header's actual height so content
+       isn't hidden underneath. Re-measure on resize. */
+    const headerEl = document.querySelector('.header');
+    function syncHeaderOffset() {
+        if (headerEl) {
+            body.style.paddingTop = headerEl.offsetHeight + 'px';
+        }
+    }
+    syncHeaderOffset();
+    window.addEventListener('resize', syncHeaderOffset);
+
+
+    // Viewport height fix for mobile browsers - immediate execution on load
+    function setViewportHeight() {
+        // use visualViewport if available for better keyboard/UI handling, fallback to innerHeight
+        const vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight) * 0.01;
+        document.documentElement.style.setProperty('--vh', `${vh}px`);
+    }
+
+    setViewportHeight();
+    window.addEventListener('resize', setViewportHeight);
+    window.addEventListener('orientationchange', () => {
+        setTimeout(setViewportHeight, 100);
+    });
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', setViewportHeight);
+    }
 
     // Initialize the global animation observer
     try {
@@ -37,15 +103,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (!navToggle || !navMenu) return;
 
-    let scrollPosition = 0;
-
     // Toggle mobile menu
     function toggleMobileMenu() {
         const isOpening = !navMenu.classList.contains('mobile-active');
-        if (isOpening) {
-            scrollPosition = window.scrollY || window.pageYOffset || 0;
-            body.dataset.scrollPosition = String(scrollPosition);
-        }
 
         navToggle.classList.toggle('active');
         navMenu.classList.toggle('mobile-active');
@@ -58,47 +118,22 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        // Prevent background scrolling when menu is open
         if (navMenu.classList.contains('mobile-active')) {
-            body.style.overflow = 'hidden';
-            body.style.top = `-${scrollPosition}px`;
             if (navOverlay) {
                 navOverlay.classList.add('is-active');
             }
         } else {
-            const storedScroll = parseInt(body.dataset.scrollPosition || '0', 10);
-
-            // Disable smooth scrolling before restoring position
-            const originalScrollBehavior = document.documentElement.style.scrollBehavior;
-            document.documentElement.style.scrollBehavior = 'auto';
-
-            body.style.overflow = '';
-            body.style.top = '';
             if (navOverlay) {
                 navOverlay.classList.remove('is-active');
             }
-
-            if (!Number.isNaN(storedScroll)) {
-                window.scrollTo(0, storedScroll);
-            }
-
-            // Restore scroll behavior
-            requestAnimationFrame(() => {
-                document.documentElement.style.scrollBehavior = originalScrollBehavior;
-            });
         }
     }
 
     // Close mobile menu
-    function closeMobileMenu(options = {}) {
-        const { restoreScroll = true } = options;
-        const storedScroll = parseInt(body.dataset.scrollPosition || '0', 10);
-
+    function closeMobileMenu() {
         navToggle.classList.remove('active');
         navMenu.classList.remove('mobile-active');
         body.classList.remove('mobile-menu-open');
-        body.style.overflow = '';
-        body.style.top = '';
         if (navOverlay) {
             navOverlay.classList.remove('is-active');
         }
@@ -108,22 +143,6 @@ document.addEventListener('DOMContentLoaded', function () {
         if (dropdownToggle) {
             dropdownToggle.setAttribute('aria-expanded', 'false');
         }
-
-        // Restore scroll position without triggering scroll events
-        if (restoreScroll && !Number.isNaN(storedScroll)) {
-            // Temporarily disable smooth scrolling
-            const originalScrollBehavior = document.documentElement.style.scrollBehavior;
-            document.documentElement.style.scrollBehavior = 'auto';
-
-            // Restore position instantly
-            window.scrollTo(0, storedScroll);
-
-            // Restore original scroll behavior after a frame
-            requestAnimationFrame(() => {
-                document.documentElement.style.scrollBehavior = originalScrollBehavior;
-            });
-        }
-        delete body.dataset.scrollPosition;
     }
 
     // Event listeners
@@ -131,6 +150,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (navOverlay) {
         navOverlay.addEventListener('click', closeMobileMenu);
+        navOverlay.addEventListener('touchmove', function (e) {
+            e.preventDefault();
+        }, { passive: false });
     }
 
     // Close menu when clicking on nav links
@@ -189,18 +211,30 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     const dropdownToggleHref = dropdownToggle ? dropdownToggle.getAttribute('href') : '';
-    const isCrossPageToggle = dropdownToggleHref && dropdownToggleHref.startsWith('/#');
+    // Allow dropdown toggling regardless of href content, but prioritize toggle behavior on mobile
 
-    if (dropdownToggle && dropdownItem && isCrossPageToggle) {
+    if (dropdownToggle && dropdownItem) {
         dropdownToggle.addEventListener('click', function (event) {
+            // Only intervene on mobile (<= 992px)
             if (window.innerWidth <= 992) {
                 event.preventDefault();
+                event.stopImmediatePropagation(); // More aggressive stop
+
                 const willOpen = !dropdownItem.classList.contains('open');
-                dropdownItem.classList.toggle('open', willOpen);
-                dropdownToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+
+                // Toggle class on the parent nav-item
+                if (willOpen) {
+                    dropdownItem.classList.add('open');
+                    dropdownToggle.setAttribute('aria-expanded', 'true');
+                } else {
+                    dropdownItem.classList.remove('open');
+                    dropdownToggle.setAttribute('aria-expanded', 'false');
+                }
             }
         });
     }
+
+
 
     // Close menu on escape key
     document.addEventListener('keydown', function (event) {
@@ -211,10 +245,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Handle window resize
     window.addEventListener('resize', function () {
-        if (window.innerWidth > 768 && navMenu.classList.contains('mobile-active')) {
+        if (window.innerWidth > 992 && navMenu.classList.contains('mobile-active')) {
             closeMobileMenu();
         }
-        if (window.innerWidth > 768 && navOverlay) {
+        if (window.innerWidth > 992 && navOverlay) {
             navOverlay.classList.remove('is-active');
         }
     });
@@ -252,23 +286,34 @@ if ('ontouchstart' in window) {
     // Add touch-specific CSS
     const style = document.createElement('style');
     style.innerHTML = `
+      @media (hover: none) {
         .touch-device .btn:hover {
             transform: none;
+            top: 0;
             box-shadow: none;
         }
         
         .touch-device .btn:active {
-            transform: scale(0.98);
+            transform: none;
+            opacity: 0.9;
+        }
+
+        .touch-device .nav-cta:hover,
+        .touch-device .category-chip:hover {
+            transform: none;
+            top: 0;
         }
         
         .touch-device .service-card:hover {
             transform: none;
+            top: 0;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
         }
         
         .touch-device .nav-link:hover {
             color: inherit;
         }
+      }
     `;
     document.head.appendChild(style);
 }
@@ -388,9 +433,11 @@ function optimizeImages() {
     const images = document.querySelectorAll('img');
 
     images.forEach(img => {
-        // Add loading="lazy" for performance
+        const isHeroSlide = Boolean(img.closest('.slideshow-container'));
+
+        // Hero slides must be ready before their crossfade; other images stay lazy.
         if (!img.hasAttribute('loading')) {
-            img.setAttribute('loading', 'lazy');
+            img.setAttribute('loading', isHeroSlide ? 'eager' : 'lazy');
         }
 
         // Add error handling
@@ -407,15 +454,25 @@ if (document.readyState === 'loading') {
     optimizeImages();
 }
 
-// Viewport height fix for mobile browsers
-function setViewportHeight() {
+
+
+
+
+
+
+
+
+
+
+// Viewport height fix moved to top of DOMContentLoaded
+/* function setViewportHeight() {
     const vh = window.innerHeight * 0.01;
     document.documentElement.style.setProperty('--vh', `${vh}px`);
 }
 
 setViewportHeight();
 window.addEventListener('resize', setViewportHeight);
-window.addEventListener('orientationchange', setViewportHeight);
+window.addEventListener('orientationchange', setViewportHeight); */
 
 function observeNewAnimations(rootElement) {
     if (!globalAnimationObserver) {

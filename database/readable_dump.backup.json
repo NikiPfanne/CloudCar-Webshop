@@ -18,7 +18,7 @@
       "name": "Massagen",
       "description": "Entspannende und therapeutische Massagen für Körper und Geist. Von der klassischen Entspannungsmassage bis zur speziellen Anti-Aging Behandlung bieten unsere erfahrenen Therapeuten verschiedene Massagetechniken für Ihr Wohlbefinden. Unser Angebot umfasst klassische Massagen, therapeutische Behandlungen, Anti-Aging Gesichtsmassagen und spezielle Techniken aus aller Welt für ultimative Entspannung und Regeneration.",
       "parent_id": 1,
-      "sort_order": 1,
+      "sort_order": 2,
       "status": "enabled",
       "seo_url": "massagen",
       "meta_title": "Massagen - Entspannung & Therapie | Wellness Services",
@@ -31,7 +31,7 @@
       "name": "Fußpflege",
       "description": "Professionelle Fußpflege für gesunde und gepflegte Füße. Von der medizinischen Fußpflege bis zur entspannenden Wellness-Behandlung bieten wir umfassende Services für die Gesundheit und Schönheit Ihrer Füße. Unser Leistungsspektrum umfasst medizinische Fußpflege, Nagelpilzbehandlungen, Wellness Pediküre und entspannende Fußreflexzonenmassage für ganzheitliches Wohlbefinden.",
       "parent_id": 1,
-      "sort_order": 2,
+      "sort_order": 4,
       "status": "enabled",
       "seo_url": "fusspflege",
       "meta_title": "Fußpflege - Medizinisch & Wellness | Professionelle Behandlung",
@@ -51,13 +51,26 @@
       "meta_description": "Professionelle Maniküre: Klassische Handpflege, Gel-Maniküre und P-Shine Methode. Gepflegte Nägel und schöne Hände.",
       "meta_keywords": "maniküre, handpflege, nagelpflege, gel maniküre, nageldesign",
       "created_at": "2025-10-06 12:56:42"
+    },
+    {
+      "id": 5,
+      "name": "Gesichtsbehandlung",
+      "description": "Pflegende und regenerierende Behandlungen für das Gesicht, individuell abgestimmt auf Hauttyp und Pflegebedürfnisse. Das Angebot umfasst entspannende und Japanische Lifting-Gesichtsbehandlungn sowie innovative Anti-Aging-Behandlungen.",
+      "parent_id": 1,
+      "sort_order": 1,
+      "status": "enabled",
+      "seo_url": "gesichtsbehandlung",
+      "meta_title": "Gesichtsbehandlungen | Pflege, Entspannung & Anti-Aging",
+      "meta_description": "Entdecken Sie Gesichtsbehandlungen von entspannender Gesichtspflege und japanischer Lifting-Massage bis zur innovativen Kaltplasma-Anti-Aging-Behandlung.",
+      "meta_keywords": "gesichtsbehandlung, gesichtspflege, anti-aging, gesichtsmassage, kaltplasma",
+      "created_at": "2026-11-03 00:00:00"
     }
   ],
   "services": [
     {
       "id": 1,
-      "name": "Japanische Lifting-Gesichtsmassage",
-      "description": "Erleben Sie das Geheimnis japanischer Schönheitspflege mit unserer speziellen japanischen Lifting-Gesichtsmassage. Diese traditionelle Behandlung verbindet sanfte Berührungen mit gezielten Druckpunkten für ein natürliches Lifting-Ergebnis. Die 50-minütige Behandlung ist für alle Hauttypen geeignet und fördert Hautverjüngung, reduziert Falten, verbessert die Hautdurchblutung und fördert die Entschlackung. Im Vergleich zu anderen Gesichtsmassagen geht die japanische Lifting Massage für das Gesicht tiefer und erzielt ein perfektes Ergebnis. Buchen Sie jetzt Ihre japanische Lifting-Gesichtsmassage und erleben Sie die Kraft traditioneller Schönheitspflege.",
+      "name": "Japanische Lifting-Gesichtsbehandlung",
+      "description": "Erleben Sie das Geheimnis japanischer Schönheitspflege mit unserer speziellen japanischen Lifting-Gesichtsmassage. Diese traditionelle Behandlung verbindet sanfte Berührungen mit gezielten Druckpunkten für ein natürliches Lifting-Ergebnis. Die 50-minütige Behandlung ist für alle Hauttypen geeignet und fördert Hautverjüngung, reduziert Falten, verbessert die Hautdurchblutung und fördert die Entschlackung. Im Vergleich zu anderen Gesichtsmassagen geht die japanische Lifting Massage für das Gesicht tiefer und erzielt ein perfektes Ergebnis. Buchen Sie jetzt Ihre Japanische Lifting-Gesichtsbehandlung und erleben Sie die Kraft traditioneller Schönheitspflege.",
       "detail_features": [
         "Natürlicher Lifting-Effekt",
         "Hautverjüngung",
@@ -67,16 +80,16 @@
         "Verbesserte Hautdurchblutung",
         "Beruhigendes Abschlussritual"
       ],
-      "price": 69,
+      "price": 74,
       "duration": 50,
       "model": "JLG-60",
       "sku": "SERVICE-MASSAGE-001",
-      "category_id": 2,
+      "category_id": 5,
       "sort_order": 1,
       "status": "enabled",
       "seo_url": "japanische-lifting-gesichtsmassage",
-      "meta_title": "Japanische Lifting-Gesichtsmassage - 50 Min 69 € | Anti-Aging",
-      "meta_description": "Japanische Lifting-Gesichtsmassage: Anti-Aging Behandlung mit traditionellen Techniken. 60 Min für 85 €. Natürliches Lifting - jetzt buchen!",
+      "meta_title": "Japanische Lifting-Gesichtsbehandlung - 50 Min 74 € | Anti-Aging",
+      "meta_description": "Japanische Lifting-Gesichtsbehandlung: Anti-Aging Behandlung mit traditionellen Techniken. 50 Min für 74 €. Natürliches Lifting - jetzt buchen!",
       "meta_keywords": "japanische massage, lifting, gesichtsmassage, anti-aging, falten, straffung",
       "created_at": "2025-10-06 12:56:42"
     },
@@ -92,7 +105,7 @@
         "Hautstraffung",
         "Gewebestimulation"
       ],
-      "price": 59,
+      "price": 64,
       "duration": 40,
       "model": "MDR-75",
       "sku": "SERVICE-MASSAGE-002",
@@ -100,14 +113,14 @@
       "sort_order": 2,
       "status": "enabled",
       "seo_url": "maderotherapie-cellulite-massage",
-      "meta_title": "Maderotherapie - Cellulite & Bodyforming 59 € | 40 Min",
-      "meta_description": "Maderotherapie: Bodyforming & Cellulite-Behandlung mit Holzwerkzeugen. 40 Min für 59 €. Natürliche Körperformung - jetzt buchen!",
+      "meta_title": "Maderotherapie - Cellulite & Bodyforming 64 € | 40 Min",
+      "meta_description": "Maderotherapie: Bodyforming & Cellulite-Behandlung mit Holzwerkzeugen. 40 Min für 64 €. Natürliche Körperformung - jetzt buchen!",
       "meta_keywords": "maderotherapie, cellulite, bodyforming, holzwerkzeuge, massage, straffung",
       "created_at": "2025-10-06 12:56:42",
       "upgrade_options": [
         {
           "label": "Extra Bauch",
-          "price": 64,
+          "price": 69,
           "duration": 45,
           "description": "Zusätzliche Behandlung des Bauchbereichs mit intensiven Holztechnikgriffen für sichtbare Straffung.",
           "price_delta": 5
@@ -125,7 +138,7 @@
         "Sinnliche Duftkompositionen",
         "Tiefenentspannung für die stressgeplagte Muskulatur"
       ],
-      "price": 54,
+      "price": 59,
       "duration": 40,
       "model": "KZM-60",
       "sku": "SERVICE-MASSAGE-003",
@@ -133,8 +146,8 @@
       "sort_order": 3,
       "status": "enabled",
       "seo_url": "kerzenmassage-entspannung",
-      "meta_title": "Kerzenmassage - Entspannung pur 54 € | Warmes Wachs",
-      "meta_description": "Kerzenmassage: Entspannung mit warmem Kerzenwachs. 40 Min für 54 €. Intensive Hautpflege und Tiefenentspannung - jetzt buchen!",
+      "meta_title": "Kerzenmassage - Entspannung pur 59 € | Warmes Wachs",
+      "meta_description": "Kerzenmassage: Entspannung mit warmem Kerzenwachs. 40 Min für 59 €. Intensive Hautpflege und Tiefenentspannung - jetzt buchen!",
       "meta_keywords": "kerzenmassage, warmes wachs, entspannung, hautpflege, wellness, massage",
       "created_at": "2025-10-06 12:56:42"
     },
@@ -149,7 +162,7 @@
         "Sanfte Entstauung der Muskulatur",
         "Tiefenentspannende Nachruhe"
       ],
-      "price": 59,
+      "price": 64,
       "duration": 45,
       "model": "ARM-60",
       "sku": "SERVICE-MASSAGE-004",
@@ -157,8 +170,8 @@
       "sort_order": 4,
       "status": "enabled",
       "seo_url": "aromamassage-aetherische-oele",
-      "meta_title": "Aromamassage mit ätherischen Ölen 59 € | 45 Min Entspannung",
-      "meta_description": "Aromamassage: Entspannung mit hochwertigen ätherischen Ölen. 45 Min für 59 €. Stressabbau und Wellness - jetzt buchen!",
+      "meta_title": "Aromamassage mit ätherischen Ölen 64 € | 45 Min Entspannung",
+      "meta_description": "Aromamassage: Entspannung mit hochwertigen ätherischen Ölen. 45 Min für 64 €. Stressabbau und Wellness - jetzt buchen!",
       "meta_keywords": "aromamassage, ätherische öle, entspannung, stressabbau, aromatherapie",
       "created_at": "2025-10-06 12:56:42"
     },
@@ -172,7 +185,7 @@
         "Individuelle Zonenfokussierung",
         "Aktivierender Cool-Down"
       ],
-      "price": 54,
+      "price": 59,
       "duration": 45,
       "model": "SPM-60",
       "sku": "SERVICE-MASSAGE-005",
@@ -180,20 +193,20 @@
       "sort_order": 5,
       "status": "enabled",
       "seo_url": "sportmassage-regeneration",
-      "meta_title": "Sportmassage - Regeneration für Sportler 54 € | 45 Min",
-      "meta_description": "Sportmassage: Therapeutische Massage für Sportler. 45 Min für 54 €. Schnellere Regeneration und bessere Leistung - jetzt buchen!",
+      "meta_title": "Sportmassage - Regeneration für Sportler 59 € | 45 Min",
+      "meta_description": "Sportmassage: Therapeutische Massage für Sportler. 45 Min für 59 €. Schnellere Regeneration und bessere Leistung - jetzt buchen!",
       "meta_keywords": "sportmassage, regeneration, sportler, muskelregeneration, training, leistung",
       "created_at": "2025-10-06 12:56:42",
       "pricing_options": [
         {
           "label": "2 Zonen",
-          "price": 54,
+          "price": 59,
           "duration": 45,
           "description": "Gezielte Behandlung von zwei Muskel- oder Problemzonen für schnelle Regeneration."
         },
         {
           "label": "3 Zonen",
-          "price": 69,
+          "price": 74,
           "duration": 45,
           "description": "Erweiterte Sportmassage mit Fokus auf drei Muskelgruppen inklusive intensiver Faszienarbeit."
         }
@@ -209,7 +222,7 @@
         "Antimykotische Spezialpräparate",
         "Ohne Schmerzen, Hitze oder chemische Zusätze"
       ],
-      "price": 59,
+      "price": 64,
       "duration": "nach Absprache",
       "model": "NPB-45",
       "sku": "SERVICE-FUSSPFLEGE-001",
@@ -217,8 +230,8 @@
       "sort_order": 1,
       "status": "enabled",
       "seo_url": "nagelpilzbehandlung-therapie",
-      "meta_title": "Nagelpilzbehandlung - Professionelle Therapie 59 €",
-      "meta_description": "Professionelle Nagelpilzbehandlung mit modernsten Methoden. 59 €. Schonend und effektiv - jetzt buchen!",
+      "meta_title": "Nagelpilzbehandlung - Professionelle Therapie 64 €",
+      "meta_description": "Professionelle Nagelpilzbehandlung mit modernsten Methoden. 64 €. Schonend und effektiv - jetzt buchen!",
       "meta_keywords": "nagelpilz, behandlung, therapie, fußpflege, gesunde nägel",
       "created_at": "2025-10-06 12:56:42"
     },
@@ -236,7 +249,7 @@
         "Hochwertige Pflegeprodukte",
         "Glanz- oder Mattfinish nach Wunsch"
       ],
-      "price": 24,
+      "price": 29,
       "duration": 30,
       "model": "KLM-45",
       "sku": "SERVICE-MANIKUERE-001",
@@ -244,33 +257,10 @@
       "sort_order": 1,
       "status": "enabled",
       "seo_url": "klassische-manikuere-handpflege",
-      "meta_title": "Klassische Maniküre - Handpflege 24 € | 30 Min",
-      "meta_description": "Klassische Maniküre: Professionelle Handpflege für gepflegte Nägel. 30 Min für 24 €. Traditionelle Pflege - jetzt buchen!",
+      "meta_title": "Klassische Maniküre - Handpflege 29 € | 30 Min",
+      "meta_description": "Klassische Maniküre: Professionelle Handpflege für gepflegte Nägel. 30 Min für 29 €. Traditionelle Pflege - jetzt buchen!",
       "meta_keywords": "klassische maniküre, handpflege, nagelpflege, gepflegte nägel",
       "created_at": "2025-10-06 12:56:42"
-    },
-    {
-      "id": 14,
-      "name": "Maniküre mit Gel",
-      "description": "Langanhaltende Maniküre mit hochwertigem Gel-System für perfekt geformte, widerstandsfähige Nägel. Inklusive sorgfältiger Nagelvorbereitung, Gelaufbau und abschließendem Glanzfinish.",
-      "detail_features": [
-        "Sorgfältige Nagelvorbereitung",
-        "Aufbau mit Premium-Gelsystem",
-        "Individuelle Form- und Längenberatung",
-        "Versiegelung für langanhaltenden Glanz"
-      ],
-      "price": 54,
-      "duration": 60,
-      "model": "MMG-60",
-      "sku": "SERVICE-MANIKUERE-002",
-      "category_id": 4,
-      "sort_order": 2,
-      "status": "enabled",
-      "seo_url": "manikuere-mit-gel",
-      "meta_title": "Maniküre mit Gel - 60 Min 54 €",
-      "meta_description": "Maniküre mit Gel: Langanhaltend, glänzend und widerstandsfähig. 60 Min professionelle Gel-Maniküre für 54 €.",
-      "meta_keywords": "maniküre mit gel, gel maniküre, langanhaltende nägel, gel modellage",
-      "created_at": "2025-10-12 10:50:00"
     },
     {
       "id": 15,
@@ -288,7 +278,7 @@
         "Pflege für sensible Nagelplatten",
         "Organic-Öl"
       ],
-      "price": 39,
+      "price": 44,
       "duration": 45,
       "model": "PSH-45",
       "sku": "SERVICE-MANIKUERE-003",
@@ -296,8 +286,8 @@
       "sort_order": 3,
       "status": "enabled",
       "seo_url": "p-shine-methode",
-      "meta_title": "P-Shine Methode - Natürliche Maniküre 39 €",
-      "meta_description": "P-Shine Maniküre: Natürlicher Hochglanz ohne Lack für 39 €. Mineral- und Bienenwachs-Pflege stärkt die Nägel nachhaltig.",
+      "meta_title": "P-Shine Methode - Natürliche Maniküre 44 €",
+      "meta_description": "P-Shine Maniküre: Natürlicher Hochglanz ohne Lack für 44 €. Mineral- und Bienenwachs-Pflege stärkt die Nägel nachhaltig.",
       "meta_keywords": "p-shine, japanische maniküre, natürliche nägel, hochglanz maniküre",
       "created_at": "2025-10-12 10:55:00"
     },
@@ -312,7 +302,7 @@
         "Individuelle Druckanpassung",
         "Tiefenentspannende Ruhephase"
       ],
-      "price": 44,
+      "price": 49,
       "duration": 30,
       "model": "BRM-30",
       "sku": "SERVICE-MASSAGE-006",
@@ -320,18 +310,18 @@
       "sort_order": 6,
       "status": "enabled",
       "seo_url": "breuss-massage",
-      "meta_title": "Breuss Massage - 30 Min Erwachsene 44 € & Kinder 24 €",
-      "meta_description": "Breuss Massage nach Rudolf Breuß: 30 Min Rückenentspannung für Erwachsene 44 € oder Kinder 24 €. Sanfte Wirbelsäulen-Entlastung buchen!",
+      "meta_title": "Breuss Massage - 30 Min Erwachsene 49 € & Kinder 29 €",
+      "meta_description": "Breuss Massage nach Rudolf Breuß: 30 Min Rückenentspannung für Erwachsene 49 € oder Kinder 29 €. Sanfte Wirbelsäulen-Entlastung buchen!",
       "meta_keywords": "breuss massage, wirbelsäule, rückenentspannung, bandscheiben, johanniskrautöl",
       "pricing_options": [
         {
           "label": "Erwachsene",
-          "price": 44,
+          "price": 49,
           "duration": 30
         },
         {
           "label": "Kinder",
-          "price": 24,
+          "price": 29,
           "duration": 30
         }
       ],
@@ -349,7 +339,7 @@
         "Wärmende Massageöle",
         "Entspannende Nachruhephase"
       ],
-      "price": 49,
+      "price": 54,
       "duration": 30,
       "model": "KLM-30-60",
       "sku": "SERVICE-MASSAGE-007",
@@ -357,25 +347,25 @@
       "sort_order": 8,
       "status": "enabled",
       "seo_url": "klassische-massage",
-      "meta_title": "Klassische Massage - 30-60 Min | 49-69 € nach Absprache",
-      "meta_description": "Klassische Massage: Individuelle Entspannungs- und Regenerationsmassage. 30-60 Min Dauer, Preis nach Absprache 49-69 €.",
+      "meta_title": "Klassische Massage - 30-60 Min | 54-74 € nach Absprache",
+      "meta_description": "Klassische Massage: Individuelle Entspannungs- und Regenerationsmassage. 30-60 Min Dauer, Preis nach Absprache 54-74 €.",
       "meta_keywords": "klassische massage, ganzkörpermassage, entspannung, durchblutung, regeneration",
       "pricing_options": [
         {
           "label": "30 Minuten",
-          "price": 49,
+          "price": 54,
           "duration": 30,
           "description": "Konzentrierte Behandlung einzelner Muskelgruppen oder Rückenbereiche."
         },
         {
           "label": "60 Minuten",
-          "price": 69,
+          "price": 74,
           "duration": 60,
           "description": "Ganzheitliche Massage von Rücken, Schultern und Beinen für maximale Entspannung."
         }
       ],
-      "price_min": 49,
-      "price_max": 69,
+      "price_min": 54,
+      "price_max": 74,
       "duration_min": 30,
       "duration_max": 60,
       "created_at": "2025-10-12 11:15:00"
@@ -394,7 +384,7 @@
         "Optionaler Extra-Gesicht-Fokus mit Liftinggriffen fürs Gesicht",
         "Strahlendes Hautbild durch gezielte Gesichtsmassage"
       ],
-      "price": 145,
+      "price": 150,
       "duration": 60,
       "model": "BLD-90",
       "sku": "SERVICE-MASSAGE-008",
@@ -402,14 +392,14 @@
       "sort_order": 7,
       "status": "enabled",
       "seo_url": "brasilianische-lymphdrainage",
-      "meta_title": "Brasilianische Lymphdrainage - 60 Min 145 € mit Extra-Option",
-      "meta_description": "Ab November 2025: Brasilianische Lymphdrainage 60 Min für 145 € mit optionalem Extra Gesicht (120 Min gesamt, 195 €).",
+      "meta_title": "Brasilianische Lymphdrainage - 60 Min 150 € mit Extra-Option",
+      "meta_description": "Ab November 2025: Brasilianische Lymphdrainage 60 Min für 150 € mit optionalem Extra Gesicht (120 Min gesamt, 200 €).",
       "meta_keywords": "brasilianische lymphdrainage, detox, bodyforming, lymphsystem, extra gesicht",
       "available_from": "2025-11-01",
       "upgrade_options": [
         {
           "label": "Extra Gesicht",
-          "price": 195,
+          "price": 200,
           "duration": 90,
           "description": "Verlängert die Behandlung um 30 Minuten mit liftenden Griffen für das Gesicht",
           "available_from": "2025-11-01"
@@ -420,7 +410,7 @@
     {
       "id": 11,
       "name": "Smart Pediküre",
-      "description": "Die moderne Smart Pediküre sorgt für perfekt gepflegte Füße mit präziser Nagel- und Hautpflege. Hornhaut wird sanft entfernt, selbst rauhe Stellen werden geglättet, und die Füße erhalten eine revitalisierende Pflege, die die Haut geschmeidig und gesund hinterlässt. Die Behandlung kombiniert hygienische Präzision mit langanhaltenden Ergebnissen und bietet spürbar weiche, gepflegte Füße. Optional können die Finishing-Extras Extra Lack auftragen oder Extra Fußpeeling gebucht werden, um das Ergebnis noch zu vervollständigen und das Wohlbefinden zu steigern.",
+      "description": "Die moderne Smart Pediküre sorgt für perfekt gepflegte Füße mit präziser Nagel- und Hautpflege. Hornhaut wird sanft entfernt, selbst rauhe Stellen werden geglättet, und die Füße erhalten eine revitalisierende Pflege, die die Haut geschmeidig und gesund hinterlässt. Die Behandlung kombiniert hygienische Präzision mit langanhaltenden Ergebnissen und bietet spürbar weiche, gepflegte Füße. Optional können die Extras Extra Lack auftragen, Extra Lackentferner, Extra Nagelpilzbehandlung oder Extra Eingewachsene Nägel gebucht werden, um das Ergebnis noch zu vervollständigen und das Wohlbefinden zu steigern.",
       "detail_features": [
         "Modernes Equipment",
         "Innovative Disk-Technik für präzise Behandlung",
@@ -429,7 +419,7 @@
         "Sanfte Hornhaut-Reduktion",
         "Revitalisierende Fußmassage"
       ],
-      "price": 35,
+      "price": 45,
       "duration": 45,
       "model": "SPD-45",
       "sku": "SERVICE-FUSSPFLEGE-002",
@@ -437,19 +427,29 @@
       "sort_order": 2,
       "status": "enabled",
       "seo_url": "smart-pedikuere",
-      "meta_title": "Smart Pediküre - 45 Min 35 € | Moderne Fußpflege",
-      "meta_description": "Smart Pediküre mit präziser Nagelpflege und sanfter Hornhautbehandlung für 35 €. Optional: Lack +2 € oder Extra Fußpeeling +3 €.",
-      "meta_keywords": "smart pediküre, moderne fußpflege, hornhaut, nagelpflege, lack",
+      "meta_title": "Smart Pediküre - 45 Min 45 € | Moderne Fußpflege",
+      "meta_description": "Smart Pediküre mit präziser Nagelpflege und sanfter Hornhautbehandlung für 45 €. Optional: Lack +7 €, Lackentferner +3 €, Nagelpilzbehandlung +5 € oder Eingewachsene Nägel +5 €.",
+      "meta_keywords": "smart pediküre, moderne fußpflege, hornhaut, nagelpflege, lack, nagelpilzbehandlung, eingewachsene nägel",
       "upgrade_options": [
         {
           "label": "Extra Lack auftragen",
-          "price": 2,
+          "price": 7,
           "description": "Verleiht den Nägeln ein langanhaltendes Finish mit hochwertigem Lack."
         },
         {
-          "label": "Extra Fußpeeling",
+          "label": "Extra Lackentferner",
           "price": 3,
-          "description": "Intensives Peeling für seidig glatte Füße und frische Durchblutung."
+          "description": "Schonendes Entfernen von vorhandenem Nagellack vor der Behandlung."
+        },
+        {
+          "label": "Extra Nagelpilzbehandlung",
+          "price": 5,
+          "description": "Gezielte pflegende Behandlung und schonende Bearbeitung bei Nagelpilz."
+        },
+        {
+          "label": "Extra Eingewachsene Nägel",
+          "price": 5,
+          "description": "Behutsame Korrektur und Entlastung bei eingewachsenen Nägeln."
         }
       ],
       "created_at": "2025-10-12 10:30:00"
@@ -465,7 +465,7 @@
         "Harmonisierung des vegetativen Nervensystems",
         "Stärkung des Lymphsystems und Immunsystems"
       ],
-      "price": 39,
+      "price": 44,
       "duration": 30,
       "model": "FRZ-30",
       "sku": "SERVICE-FUSSPFLEGE-003",
@@ -473,8 +473,8 @@
       "sort_order": 3,
       "status": "enabled",
       "seo_url": "wellness-fussreflexzonenmassage",
-      "meta_title": "Wellness Fußreflexzonenmassage - 30 Min 39 €",
-      "meta_description": "Wellness Fußreflexzonenmassage: 30 Min Entspannung für Füße und Körper für 39 €. Reflexzonen gezielt aktivieren und Wohlbefinden steigern.",
+      "meta_title": "Wellness Fußreflexzonenmassage - 30 Min 44 €",
+      "meta_description": "Wellness Fußreflexzonenmassage: 30 Min Entspannung für Füße und Körper für 44 €. Reflexzonen gezielt aktivieren und Wohlbefinden steigern.",
       "meta_keywords": "fußreflexzonenmassage, wellness fußmassage, reflexpunkte, entspannung",
       "created_at": "2025-10-12 10:35:00"
     },
@@ -487,7 +487,7 @@
         "Schnelle Drucklinderung",
         "Hygienische Arbeitsweise"
       ],
-      "price": 39,
+      "price": 44,
       "duration": "nach Absprache",
       "model": "BSS-40",
       "sku": "SERVICE-FUSSPFLEGE-004",
@@ -495,10 +495,241 @@
       "sort_order": 4,
       "status": "enabled",
       "seo_url": "bs-spangentechnik",
-      "meta_title": "B/S Spangentechnik - Nagelkorrektur 39 €",
-      "meta_description": "B/S Spangentechnik für eingewachsene Nägel: sanfte Nagelkorrektur für 39 € inklusive schmerzlindernder Entlastung.",
+      "meta_title": "B/S Spangentechnik - Nagelkorrektur 44 €",
+      "meta_description": "B/S Spangentechnik für eingewachsene Nägel: sanfte Nagelkorrektur für 44 € inklusive schmerzlindernder Entlastung.",
       "meta_keywords": "b/s spange, nagelkorrektur, eingewachsene nägel, fußpflege",
       "created_at": "2025-10-12 10:40:00"
+    },
+    {
+      "id": 14,
+      "name": "Impulsmassage (BEM Bioenergie)",
+      "description": "Erleben Sie eine harmonisierende Bioenergetische Massage, die auf den Prinzipien der Traditionellen Chinesischen Medizin (TCM) basiert. Diese innovative Behandlung verbindet moderne bionische Technologie mit klassischer Meridianlehre, um das energetische Gleichgewicht wiederherzustellen. Über leitfähige Pads werden sanfte Impulse auf spezifische Akupunkturpunkte übertragen, die individuell auf Ihre Empfindsamkeit eingestellt werden. Die Behandlung stimuliert gezielt Nervenenden, harmonisiert die Hauptorgane und wirkt tief beruhigend auf das zentrale Nervensystem. Ideal zur Linderung von nervösen Verspannungen und zur Steigerung der allgemeinen Vitalität.",
+      "detail_features": [
+        "Stimulation der Akupunkturpunkte",
+        "Harmonisierung des Energieflusses (Qi)",
+        "Beruhigung des Nervensystems",
+        "Individuelle Impulsintensität",
+        "Lösung muskulärer Blockaden"
+      ],
+      "price": 83,
+      "duration": 60,
+      "model": "BEM-IMP-45",
+      "sku": "SERVICE-MASSAGE-009",
+      "category_id": 2,
+      "sort_order": 9,
+      "status": "enabled",
+      "seo_url": "impulsmassage-bioenergie-tcm",
+      "meta_title": "Impulsmassage - Bioenergetische TCM Behandlung 83 €",
+      "meta_description": "Impulsmassage nach TCM-Prinzipien: Bioenergetische Stimulation der Akupunkturpunkte. 45 Min für 83 €. Harmonisierung von Körper und Geist.",
+      "meta_keywords": "impulsmassage, tcm, bioenergie, akupunkturpunkte, nervensystem, bem magic",
+      "created_at": "2026-03-02 20:10:00"
+    },
+    {
+      "id": 15,
+      "name": "Vakuum- & Anticellulitemassage",
+      "description": "Die Vakuum- und Anticellulitemassage ist eine intensive Bodyforming-Behandlung, die Gewebestraffung mit traditioneller Gua Sha-Wärmetechnik vereint. Durch regulierbaren Unterdruck in 5 Intensitätsstufen wird das Bindegewebe tiefenwirksam massiert und die Durchblutung der Kapillaren massiv gefördert. Die Kombination aus Vakuum und Wärme beschleunigt den Stoffwechsel und unterstützt den effektiven Abtransport von Stoffwechselprodukten über das Lymphsystem. Die Wirkung umfasst eine sichtbare Glättung der Hautstruktur, Reduktion von Cellulite und eine spürbare Entlastung des Gewebes für eine definierte Körpersilhouette.",
+      "detail_features": [
+        "5-stufige Vakuum-Technologie",
+        "Integrierte Gua Sha-Wärmefunktion",
+        "Effektive Cellulite-Reduktion",
+        "Förderung der Lymphdrainage",
+        "Beschleunigter Stoffwechsel",
+        "Straffung des Bindegewebes"
+      ],
+      "price": 73,
+      "duration": 40,
+      "model": "VAK-ACM-40",
+      "sku": "SERVICE-MASSAGE-010",
+      "category_id": 2,
+      "sort_order": 10,
+      "status": "enabled",
+      "seo_url": "vakuum-anticellulite-massage",
+      "meta_title": "Vakuum- & Anticellulitemassage 73 € | Bodyforming",
+      "meta_description": "Vakuum-Massage gegen Cellulite: Intensive Gewebestraffung mit Gua Sha-Wärme. 40 Min für 73 €. Effektives Bodyforming - jetzt buchen!",
+      "meta_keywords": "vakuummassage, anticellulite, bodyforming, gua sha, stoffwechsel, straffung"
+    },
+    {
+      "id": 16,
+      "name": "Thermo-Wärmemassage",
+      "description": "Gönnen Sie sich tiefgehende Regeneration mit der Thermo-Wärmemassage, die das Prinzip der Wärmetherapie zur Schmerzlinderung nutzt. Durch die gezielte Erhöhung der lokalen Temperatur wird die Durchblutung stark angeregt und die Zellaktivität vitalisiert. Die wohltuende Wärme dringt tief in die Muskulatur ein, entspannt verhärtete Fasern und steigert die Elastizität von Gelenken und Sehnen nachhaltig. Diese schmerzfreie Anwendung verbessert den Tonus der Blutgefäße, lindert Muskelschmerzen effektiv und sorgt für ein allgemeines Gefühl der Entspannung und Beweglichkeit.",
+      "detail_features": [
+        "Tiefenwirksame Wärmetherapie",
+        "Steigerung der Zellaktivität",
+        "Linderung von Muskelschmerzen",
+        "Verbesserung der Gelenkelastizität",
+        "Förderung der lokalen Durchblutung",
+        "Entspannung verhärteter Muskeln"
+      ],
+      "price": 63,
+      "duration": 30,
+      "model": "THM-WRM-30",
+      "sku": "SERVICE-MASSAGE-011",
+      "category_id": 2,
+      "sort_order": 11,
+      "status": "enabled",
+      "seo_url": "thermo-waermemassage",
+      "meta_title": "Thermo-Wärmemassage - Schmerzlinderung 63 €",
+      "meta_description": "Thermo-Wärmemassage: Tiefenwärme für Muskeln und Gelenke. 30 Min für 63 €. Lindert Schmerzen und fördert die Durchblutung.",
+      "meta_keywords": "wärmemassage, thermotherapie, muskelschmerzen, durchblutung, gelenke, entspannung"
+    },
+    {
+      "id": 17,
+      "name": "Entspannende Gesichtsbehandlung",
+      "description": "Die Behandlung beginnt mit einer gründlichen Reinigung der Gesichtshaut mit Dampfbad. Anschließend wird ein Anti-Aging-Serum aufgetragen und die Pflege mit einer Tagescreme abgerundet. Für die zusätzliche Pflege wählen Sie zwischen einem Peeling und einer Maske. Sanfte Streich- und Druckgriffe entspannen die Gesichtsmuskulatur, fördern die Durchblutung und schenken ein frisches, gepflegtes Hautgefühl. Ergänzend kommt Lichttherapie zum Einsatz, die die Haut dabei unterstützen soll, die Pflegewirkstoffe der Tagescreme besser aufzunehmen. ",
+      "detail_features": [
+        "Sanfte Reinigung für eine klare und reine Gesichtshaut",
+        "Entspannende Massage für Gesicht, Hals und Dekolleté",
+        "Peeling oder Maske nach Wahl",
+        "Pflege mit Anti-Aging-Serum",
+        "Abschließende Pflege mit Tagescreme",
+        "Gezielte Lichttherapie für Regeneration und mehr Ausstrahlung"
+      ],
+      "price": 65,
+      "duration": "60 Min",
+      "model": "EGM-ANF",
+      "sku": "SERVICE-MASSAGE-012",
+      "category_id": 5,
+      "sort_order": 12,
+      "status": "enabled",
+      "seo_url": "entspannende-Gesichtsbehandlung",
+      "meta_title": "Entspannende Gesichtsbehandlung | Reinigung & Pflege für 65 €",
+      "meta_description": "Gesichtsbehandlung mit Reinigung, Peeling oder Maske nach Wahl, Anti-Aging-Serum und Tagescreme. Preis: 65 €.",
+      "meta_keywords": "gesichtsbehandlung, gesichtsreinigung, peeling, maske, anti-aging-serum, tagescreme, wellness",
+      "created_at": "2026-10-02 00:20:00"
+    },
+    {
+      "id": 18,
+      "name": "Hot Stone Massage",
+      "description": "Bei dieser wohltuenden Ganzkörpermassage werden erwärmte Steine sanft auf ausgewählte Körperbereiche gelegt und für fließende Massagegriffe eingesetzt. Die angenehme Wärme hilft, die Muskulatur zu lockern und sorgt für ein tiefes Entspannungsgefühl. Während der etwa einstündigen Behandlung wird der ganze Körper mit warmen Steinen massiert.",
+      "detail_features": [
+        "Wohltuende Wärme ausgewählter Hot Stones",
+        "Fließende Massagegriffe mit warmen Steinen",
+        "Ganzkörpermassage mit warmen Steinen",
+        "Etwa 60 Minuten Behandlungszeit",
+        "Lockerung verspannter Muskelbereiche"
+      ],
+      "price": 70,
+      "duration": "ca. 60 Min",
+      "model": "HSM-60",
+      "sku": "SERVICE-MASSAGE-013",
+      "category_id": 2,
+      "sort_order": 13,
+      "status": "enabled",
+      "seo_url": "wellness-kombinationsmassage",
+      "meta_title": "Hot Stone Ganzkörpermassage | ca. 60 Min für 70 €",
+      "meta_description": "Ganzkörpermassage mit warmen Hot Stones. Die Behandlung dauert etwa 60 Minuten und kostet 70 €.",
+      "meta_keywords": "hot stone massage, warmsteinmassage, ganzkörpermassage, wärme, entspannung",
+      "created_at": "2026-10-02 00:20:00"
+    },
+    {
+      "id": 19,
+      "name": "Nackenmassage",
+      "description": "Die Nackenmassage widmet sich gezielt dem Nacken- und Schulterbereich. Sanfte bis kräftigere, individuell abgestimmte Griffe lockern beanspruchte Muskeln und lösen Spannungsgefühle. Je nach gewählter Dauer dauert die Massage 20 oder 40 Minuten.",
+      "detail_features": [
+        "Gezielte Massage von Nacken und Schultern",
+        "Individuell angepasster Druck",
+        "Lockernde Massagegriffe für beanspruchte Muskeln",
+        "20 oder 40 Minuten Behandlungszeit",
+        "Die Behandlung endet direkt nach der Massage"
+      ],
+      "price": 35,
+      "duration": 20,
+      "model": "NKM-20-40",
+      "sku": "SERVICE-MASSAGE-014",
+      "category_id": 2,
+      "sort_order": 14,
+      "status": "enabled",
+      "seo_url": "nackenmassage",
+      "meta_title": "Nackenmassage | 20–40 Min für 35–65 €",
+      "meta_description": "Gezielte Nacken- und Schultermassage: 20 Minuten für 35 € oder 40 Minuten für 65 €.",
+      "meta_keywords": "nackenmassage, schultermassage, verspannungen, massage, entspannung",
+      "created_at": "2026-11-03 00:00:00",
+      "pricing_options": [
+        {
+          "label": "20 Minuten",
+          "price": 35,
+          "duration": 20,
+          "description": "Kompakte Massage für Nacken und Schultern."
+        },
+        {
+          "label": "40 Minuten",
+          "price": 65,
+          "duration": 40,
+          "description": "Längere Massage für Nacken und Schultern."
+        }
+      ],
+      "price_min": 35,
+      "price_max": 65,
+      "duration_min": 20,
+      "duration_max": 40
+    },
+    {
+      "id": 20,
+      "name": "Schröpfmassage",
+      "description": "Bei der Schröpfmassage werden Schröpfgläser auf der Haut bewegt oder für kurze Zeit auf ausgewählten Bereichen platziert. Der entstehende Unterdruck begleitet eine intensive, wohltuende Gewebemassage und regt die lokale Durchblutung an. Die Behandlungsdauer liegt zwischen 30 und 60 Minuten und richtet sich danach, welche und wie viele Körperbereiche massiert werden.",
+      "detail_features": [
+        "Massage mit Schröpfgläsern und individuell angepasstem Unterdruck",
+        "Gezielte Behandlung ausgewählter Körperbereiche",
+        "Dauer von 30 bis 60 Minuten, abhängig von den behandelten Bereichen",
+        "Anregung der lokalen Durchblutung",
+        "Individuell abgestimmte Intensität"
+      ],
+      "price": 45,
+      "duration": 30,
+      "model": "SMP-30-60",
+      "sku": "SERVICE-MASSAGE-015",
+      "category_id": 2,
+      "sort_order": 15,
+      "status": "enabled",
+      "seo_url": "schroepfmassage",
+      "meta_title": "Schröpfmassage | 30 Min 45 € oder 60 Min 85 €",
+      "meta_description": "Schröpfmassage: 30 bis 60 Minuten, abhängig von den behandelten Körperbereichen. 30 Minuten kosten 45 €, 60 Minuten 85 €.",
+      "meta_keywords": "schröpfmassage, schröpfen, gewebemassage, durchblutung, entspannung",
+      "pricing_options": [
+        {
+          "label": "30 Minuten",
+          "price": 45,
+          "duration": 30,
+          "description": "Für eine kompakte Behandlung ausgewählter Körperbereiche."
+        },
+        {
+          "label": "60 Minuten",
+          "price": 85,
+          "duration": 60,
+          "description": "Für eine ausführlichere Behandlung mehrerer Körperbereiche."
+        }
+      ],
+      "price_min": 45,
+      "price_max": 85,
+      "duration_min": 30,
+      "duration_max": 60,
+      "created_at": "2026-11-03 00:00:00"
+    },
+    {
+      "id": 21,
+      "name": "Innovative Anti-Aging-Gesichtsbehandlung mit Kaltplasma",
+      "description": "Die Behandlung beginnt mit einer gründlichen Reinigung, abgestimmt auf den jeweiligen Hauttyp. Anschließend wird die Haut mit Kaltplasma behandelt. Kaltplasma regt den Zellstoffwechsel an und unterstützt Zellteilung und Zellwachstum. Die Anwendung zielt auf eine synergetische Hautregeneration und ein verbessertes Hautbild ab.",
+      "detail_features": [
+        "Hauttypgerechte Reinigung des Gesichts",
+        "Behandlung mit Kaltplasma",
+        "Synergetische Hautregeneration",
+        "Unterstützung der Wirkstoffaufnahme",
+        "Reduktion von Hautunreinheiten",
+        "Verbesserung der Hauttextur",
+        "Unterstützung einer beschleunigten Regeneration"
+      ],
+      "price": 134,
+      "duration": 40,
+      "model": "KPG-40",
+      "sku": "SERVICE-GESICHT-001",
+      "category_id": 5,
+      "sort_order": 3,
+      "status": "enabled",
+      "seo_url": "innovative-anti-aging-gesichtsbehandlung",
+      "meta_title": "Innovative Anti-Aging-Gesichtsbehandlung mit Kaltplasma | 40 Min 134 €",
+      "meta_description": "Hauttypgerechte Gesichtsreinigung und Kaltplasma-Behandlung für 40 Minuten. Zur Unterstützung der Hautregeneration und Verbesserung der Hauttextur. 134 €.",
+      "meta_keywords": "anti-aging gesichtsbehandlung, kaltplasma, hautregeneration, hauttextur, hautunreinheiten, gesichtsreinigung",
+      "created_at": "2026-11-03 00:00:00"
     }
   ]
 }
